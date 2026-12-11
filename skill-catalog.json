@@ -101,6 +101,12 @@
       "title": "Luma Event Operations",
       "summary": "Draft listings, manage registration, and coordinate guest updates for a Luma event you host.",
       "guide": "luma-event-ops/introduction"
+    },
+    {
+      "id": "agents-assemble",
+      "title": "Agents Assemble",
+      "summary": "Team up a small group of AI agents for one task, with a contract, a team diagram, and a reviewer who signs off.",
+      "guide": "agents-assemble/introduction"
     }
   ],
   "navigationGroups": [
@@ -459,6 +465,25 @@
         {
           "label": "Verification",
           "slug": "luma-event-ops/verification"
+        }
+      ]
+    },
+    {
+      "skills": [
+        "agents-assemble"
+      ],
+      "items": [
+        {
+          "label": "Install and use",
+          "slug": "agents-assemble/introduction"
+        },
+        {
+          "label": "Reference",
+          "slug": "agents-assemble/reference"
+        },
+        {
+          "label": "Verification",
+          "slug": "agents-assemble/verification"
         }
       ]
     }

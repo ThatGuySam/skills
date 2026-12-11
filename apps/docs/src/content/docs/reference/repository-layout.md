@@ -26,7 +26,8 @@ skills/
 ├── activity-monitor/
 ├── emily/
 ├── sams-action-items/
-└── luma-event-ops/
+├── luma-event-ops/
+└── agents-assemble/
 ```
 <!-- skills:end:repository-tree -->
 

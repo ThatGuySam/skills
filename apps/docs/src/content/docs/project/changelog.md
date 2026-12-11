@@ -5,6 +5,13 @@ description: Public changes to the skills, distribution metadata, and documentat
 
 Dated changes to the skills, installation metadata, and documentation. Verification limits accompany the relevant entries.
 
+## 2026-12-11
+
+### Agents Assemble joins the collection
+
+- Team up a small group of AI agents for one task: a contract with acceptance checks, the fewest roles that fit, a Mermaid diagram of the team before anyone starts, real sub-agents, and an independent reviewer who must accept the exact final version. Install it with `npx skills add ThatGuySam/skills --skill agents-assemble`. The collection bundle is now 0.19.0. [Install and use](/agents-assemble/introduction/)
+- Written for the DevFest talk "The Ultimate Agent Team Up." It is a draft: the instructions passed an independent two-round review against each tool's documentation, but no live run has been tested yet. [Verification](/agents-assemble/verification/)
+
 ## 2026-11-24
 
 ### Luma Event Operations joins the collection

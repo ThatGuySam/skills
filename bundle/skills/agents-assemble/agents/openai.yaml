@@ -1,0 +1,11 @@
+interface:
+  display_name: "Agents Assemble"
+  short_description: "Team up a small, checked crew of AI agents for one task"
+  default_prompt: "Use $agents-assemble to plan a small agent team for this task: write the contract and checks, draw the team, brief a builder and a separate reviewer, and report the result with receipts."
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
