@@ -46,6 +46,9 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         anims.push(animation)
         return animation
       }
+      // The page stays put underneath: no wheel, touch or key scrolling while the overlay is up.
+      const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]
+      const block = (event) => event.preventDefault()
       const fade = (points) => points.map(([ms, opacity]) => ({ offset: at(ms), opacity }))
 
       function build() {
@@ -198,6 +201,8 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         layout()
         addEventListener("resize", layout)
         addEventListener("load", layout, { once: true })
+        addEventListener("wheel", block, { passive: false })
+        addEventListener("touchmove", block, { passive: false })
         overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
       }
 
@@ -208,6 +213,8 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         overlay.remove()
         overlay = null
         removeEventListener("resize", layout)
+        removeEventListener("wheel", block)
+        removeEventListener("touchmove", block)
         clearTimeout(remeasure)
         document.documentElement.classList.remove("logo-revealing")
         for (const el of inerted) el.inert = false
@@ -219,6 +226,7 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
       logo.dataset.ready = ""
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") finish("skip")
+        else if (overlay && scrollKeys.includes(event.key)) event.preventDefault()
       })
       replay.addEventListener("click", () => {
         if (!reduce.matches) return play()

@@ -580,10 +580,6 @@ kbd,
 
 /* The fullscreen reveal. Every layer is positioned here and animated by the
    PageTitle script on one 9.8 s timeline. */
-html.logo-revealing {
-  overflow: hidden;
-  scrollbar-gutter: stable;
-}
 .logo-reveal {
   position: fixed;
   inset: 0;
