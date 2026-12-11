@@ -1,6 +1,11 @@
 ---
 title: Agents Assemble
 description: Team up a small group of AI agents for one task, with a contract, a team diagram, and a reviewer who signs off.
+logo:
+  src: /agents-assemble/logo.svg
+  alt: Agents Assemble logo
+  width: 535
+  height: 149
 ---
 
 ```bash

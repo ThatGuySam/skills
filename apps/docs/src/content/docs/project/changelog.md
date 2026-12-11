@@ -10,6 +10,7 @@ Dated changes to the skills, installation metadata, and documentation. Verificat
 ### Agents Assemble joins the collection
 
 - Team up a small group of AI agents for one task: a contract with acceptance checks, the fewest roles that fit, a Mermaid diagram of the team before anyone starts, real sub-agents, and an independent reviewer who must accept the exact final version. Install it with `npx skills add ThatGuySam/skills --skill agents-assemble`. The collection bundle is now 0.19.0. [Install and use](/agents-assemble/introduction/)
+- At desktop width, the introduction page now opens with an original Agents Assemble logo: a three-part ring for the team, three nodes for the roles, and the reviewer's check mark.
 - Written for the DevFest talk "The Ultimate Agent Team Up." It is a draft: the instructions passed an independent two-round review against each tool's documentation, but no live run has been tested yet. [Verification](/agents-assemble/verification/)
 
 ## 2026-11-24

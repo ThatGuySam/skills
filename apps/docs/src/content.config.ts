@@ -1,10 +1,18 @@
 import { defineCollection } from "astro:content"
+import { z } from "astro/zod"
 import { docsLoader } from "@astrojs/starlight/loaders"
 import { docsSchema } from "@astrojs/starlight/schema"
 
 export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
-    schema: docsSchema(),
+    schema: docsSchema({
+      extend: z.object({
+        // Optional logo shown above the page title (see src/components/PageTitle.astro).
+        logo: z
+          .object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() })
+          .optional(),
+      }),
+    }),
   }),
 }

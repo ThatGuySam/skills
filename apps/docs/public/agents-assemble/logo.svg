@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 535 149" role="img" aria-labelledby="aa-title">
+  <title id="aa-title">Agents Assemble logo</title>
+  <!-- Original mark for the agents-assemble skill. A ring in three segments is the
+       team; the three nodes are the orchestrator, builder and reviewer; the check
+       that breaks out of the ring is the reviewer's sign-off. Letters are stroked
+       paths, so the file needs no fonts. Colors are mid-tones that hold up on both
+       the dark and the light theme. -->
+  <defs>
+    <linearGradient id="aa-heat" gradientUnits="userSpaceOnUse" x1="0" y1="149" x2="535" y2="0">
+      <stop offset="0" stop-color="#e5343f"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <!-- Trims the pointed joins of N and M flat at cap height and baseline. -->
+    <clipPath id="aa-caps-1">
+      <rect x="0" y="8" width="535" height="78.5"/>
+    </clipPath>
+    <clipPath id="aa-caps-2">
+      <rect x="0" y="99.5" width="535" height="41.19"/>
+    </clipPath>
+  </defs>
+  <g fill="none" stroke-width="12">
+    <path stroke="#6f7b90" d="M122,57.9A55,55 0 0 1 82.44,132.3"/>
+    <path stroke="#f97316" d="M59.56,132.3A55,55 0 0 1 18.69,61.5"/>
+    <path stroke="#e5343f" d="M30.13,41.7A55,55 0 0 1 111.87,41.7"/>
+  </g>
+  <circle cx="71" cy="133.5" r="7.5" fill="#f97316"/>
+  <circle cx="23.37" cy="51" r="7.5" fill="#e5343f"/>
+  <circle cx="118.63" cy="51" r="7.5" fill="#6f7b90"/>
+  <path fill="none" stroke="url(#aa-heat)" stroke-width="15" stroke-miterlimit="6" d="M43.5,76.5L64.4,98.3L124.9,22.4"/>
+  <g fill="none" stroke-miterlimit="8" transform="translate(31.7 0) skewX(-12)">
+    <path clip-path="url(#aa-caps-1)" stroke="url(#aa-heat)" stroke-width="12.5" d="M166,80.25V26.25L178,14.25H196L208,26.25V80.25M166,53.25H208M265.6,29.85V26.25L253.6,14.25H235.6L223.6,26.25V68.25L235.6,80.25H253.6L265.6,68.25V50.25H245.2M319.6,14.25H281.2V80.25H319.6M281.2,47.25H312.4M335.2,80.25V14.25L377.2,80.25V14.25M392.8,14.25H434.8M413.8,14.25V80.25M492.4,29.85V26.25L480.4,14.25H462.4L450.4,26.25V35.25L462.4,47.25H480.4L492.4,59.25V68.25L480.4,80.25H462.4L450.4,68.25V64.65"/>
+    <path clip-path="url(#aa-caps-2)" stroke="#6f7b90" stroke-width="7" d="M166,137.19V109.22L172.22,103H181.54L187.76,109.22V137.19M166,123.21H187.76M231.28,111.08V109.22L225.06,103H215.74L209.52,109.22V113.88L215.74,120.1H225.06L231.28,126.31V130.98L225.06,137.19H215.74L209.52,130.98V129.11M274.8,111.08V109.22L268.58,103H259.26L253.04,109.22V113.88L259.26,120.1H268.58L274.8,126.31V130.98L268.58,137.19H259.26L253.04,130.98V129.11M316.45,103H296.56V137.19H316.45M296.56,120.1H312.72M338.21,137.19V103L352.2,121.65L366.19,103V137.19M387.95,120.1H404.43L409.71,114.81V109.22L403.49,103H387.95V137.19H403.49L409.71,130.98V125.38L404.43,120.1M431.47,103V137.19H450.75M492.4,103H472.51V137.19H492.4M472.51,120.1H488.67"/>
+  </g>
+</svg>

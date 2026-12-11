@@ -516,6 +516,21 @@ kbd,
   border: 1px solid color-mix(in oklab, var(--sl-color-accent) 35%, transparent);
 }
 
+/* Optional page logo above the title (frontmatter `logo`). Hidden at phone
+   width, where the first screen is reserved for the title, the install box
+   and the example prompt. */
+.page-logo {
+  display: none;
+  inline-size: min(420px, 100%);
+  block-size: auto;
+  margin-block-end: 1rem;
+}
+@media (min-width: 50rem) {
+  .page-logo {
+    display: block;
+  }
+}
+
 /* Accessibility: motion is a courtesy, not a requirement. */
 @media (prefers-reduced-motion: reduce) {
   *,

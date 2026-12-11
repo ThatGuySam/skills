@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+// A page can show a logo above its title with `logo: { src, alt, width, height }` in frontmatter.
+const { logo } = Astro.locals.starlightRoute.entry.data;
+---
+
+{logo && <img class="page-logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />}
+<Default><slot /></Default>
