@@ -2,7 +2,8 @@
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
 // A page can show a logo above its title with `logo: { src, alt, width, height }` in frontmatter.
-// On the first visit the logo plays a fullscreen trailer-style reveal and then flies into
+// On a first visit (on every load until the demo-day cutoff in the script below) the logo
+// plays a fullscreen trailer-style reveal and then flies into
 // its place above the title (overlay styles live in custom.css under `.logo-reveal`).
 // With `logo.reveal3d`, the close-ups and slam are rendered in WebGL by
 // src/scripts/logo-reveal-3d.mjs, loaded only when the reveal plays; the 2D reveal
@@ -265,7 +266,9 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         const next = build("2d")
         overlay.replaceWith(next)
         overlay = next
-        reveal3d?.dispose()
+        try {
+          reveal3d?.dispose()
+        } catch {}
         reveal3d = null
         start()
         overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
@@ -293,8 +296,14 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
           load3d()
             .then((mod) => {
               if (overlay !== pending) return
-              reveal3d = mod.createReveal({ canvas: overlay.querySelector(".logo-reveal-canvas") })
-              reveal3d.render(0)
+              const canvas = overlay.querySelector(".logo-reveal-canvas")
+              // A lost GPU context (driver reset, memory pressure) switches to the 2D reveal.
+              canvas.addEventListener("webglcontextlost", (event) => {
+                event.preventDefault()
+                if (overlay === pending && reveal3d) fallBackTo2d()
+              })
+              reveal3d = mod.createReveal({ canvas })
+              reveal3d.render(0) // compiles the shaders; a failure throws into the 2D fallback below
               start()
             })
             .catch(() => {

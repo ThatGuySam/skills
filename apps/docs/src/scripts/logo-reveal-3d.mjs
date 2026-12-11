@@ -206,6 +206,20 @@ function buildLogo() {
   return pivot
 }
 
+// Frees GPU memory and the WebGL context, so replays never pile up contexts.
+function teardown(renderer, scene) {
+  scene?.traverse((o) => {
+    o.geometry?.dispose()
+    for (const material of [o.material].flat()) {
+      material?.map?.dispose()
+      material?.bumpMap?.dispose()
+      material?.dispose()
+    }
+  })
+  renderer.dispose()
+  if (!renderer.getContext().isContextLost()) renderer.forceContextLoss()
+}
+
 export function createReveal({ canvas }) {
   const renderer = new WebGLRenderer({
     canvas,
@@ -213,14 +227,30 @@ export function createReveal({ canvas }) {
     alpha: true,
     powerPreference: "high-performance",
   })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+  // A shader that fails to compile throws, so PageTitle falls back to the 2D reveal.
+  renderer.debug.checkShaderErrors = true
+  renderer.debug.onShaderError = () => {
+    throw new Error("3D reveal shader failed to compile")
+  }
+  let scene
+  try {
+    scene = new Scene()
+    return setup(renderer, scene)
+  } catch (error) {
+    teardown(renderer, scene)
+    throw error
+  }
+}
+
+function setup(renderer, scene) {
+  const coarse = matchMedia("(pointer: coarse)").matches
+  renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2))
   renderer.outputColorSpace = SRGBColorSpace
   renderer.toneMapping = ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
 
-  const scene = new Scene()
   const camera = new PerspectiveCamera(35, 1, 10, 6000)
   const logo = buildLogo()
   scene.add(logo)
@@ -327,10 +357,7 @@ export function createReveal({ canvas }) {
       return { width, left: (size.w - width) / 2, top: (size.h - (width * 300) / 1070) / 2 }
     },
     dispose() {
-      renderer.dispose()
-      scene.traverse((o) => {
-        o.geometry?.dispose()
-      })
+      teardown(renderer, scene)
     },
   }
 }
