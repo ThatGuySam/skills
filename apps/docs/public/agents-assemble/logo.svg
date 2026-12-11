@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 300" role="img" aria-labelledby="aa2-title">
   <title id="aa2-title">Agents Assemble logo</title>
-  <!-- v3: parody cinematic carved-stone lockup for Agents Assemble (grey mineral
+  <!-- v4: v3 plus layered side walls and a cast shadow for visible depth.
+       v3: parody cinematic carved-stone lockup for Agents Assemble (grey mineral
        faces with grain, pits and chipped edges; green kept as glow and inlay).
        Three-segment broken ring = orchestrator, builder, reviewer.
        Breakout check mark = reviewer sign-off slashing through the hero A.
@@ -206,7 +207,18 @@
 
   <!-- ==================== 2. THREE-SEGMENT RING ==================== -->
   <!-- Extrusion shadow for 3D depth and crisp grounding on light pages -->
-  <use href="#aa2-ring-segments" transform="translate(2.5 4)" fill="#060c0f" opacity="0.72"/>
+  <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-ring-segments" transform="translate(12.2 17.5)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-ring-segments" transform="translate(7.20 10.50)" fill="#24231f"/>
+  <use href="#aa2-ring-segments" transform="translate(6.48 9.45)" fill="#2d2c27"/>
+  <use href="#aa2-ring-segments" transform="translate(5.76 8.40)" fill="#363530"/>
+  <use href="#aa2-ring-segments" transform="translate(5.04 7.35)" fill="#403e38"/>
+  <use href="#aa2-ring-segments" transform="translate(4.32 6.30)" fill="#494740"/>
+  <use href="#aa2-ring-segments" transform="translate(3.60 5.25)" fill="#524f49"/>
+  <use href="#aa2-ring-segments" transform="translate(2.88 4.20)" fill="#5b5851"/>
+  <use href="#aa2-ring-segments" transform="translate(2.16 3.15)" fill="#656159"/>
+  <use href="#aa2-ring-segments" transform="translate(1.44 2.10)" fill="#6e6a62"/>
+  <use href="#aa2-ring-segments" transform="translate(0.72 1.05)" fill="#77736a"/>
   <!-- Thin light emerald-silver outer rim -->
   <use filter="url(#aa3-chip)" href="#aa2-ring-segments" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Forged gunmetal face + dark inner stroke -->
@@ -224,7 +236,18 @@
   </g>
 
   <!-- ==================== 3. HERO A ==================== -->
-  <use href="#aa2-hero-a" transform="translate(3 4.5)" fill="#060c0f" opacity="0.78"/>
+  <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-hero-a" transform="translate(12.2 17.5)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-hero-a" transform="translate(7.20 10.50)" fill="#24231f"/>
+  <use href="#aa2-hero-a" transform="translate(6.48 9.45)" fill="#2d2c27"/>
+  <use href="#aa2-hero-a" transform="translate(5.76 8.40)" fill="#363530"/>
+  <use href="#aa2-hero-a" transform="translate(5.04 7.35)" fill="#403e38"/>
+  <use href="#aa2-hero-a" transform="translate(4.32 6.30)" fill="#494740"/>
+  <use href="#aa2-hero-a" transform="translate(3.60 5.25)" fill="#524f49"/>
+  <use href="#aa2-hero-a" transform="translate(2.88 4.20)" fill="#5b5851"/>
+  <use href="#aa2-hero-a" transform="translate(2.16 3.15)" fill="#656159"/>
+  <use href="#aa2-hero-a" transform="translate(1.44 2.10)" fill="#6e6a62"/>
+  <use href="#aa2-hero-a" transform="translate(0.72 1.05)" fill="#77736a"/>
   <!-- Thin light outer edge -->
   <use filter="url(#aa3-chip)" href="#aa2-hero-a" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Gunmetal face + dark inner stroke -->
@@ -236,7 +259,18 @@
 
   <!-- ==================== 4. BREAKOUT CHECK MARK ==================== -->
   <use href="#aa2-checkmark" filter="url(#aa2-glow-tight)" fill="none" stroke="#86efac" stroke-width="5" opacity="0.65"/>
-  <use href="#aa2-checkmark" transform="translate(2.5 4)" fill="#050b0d" opacity="0.82"/>
+  <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-checkmark" transform="translate(12.2 17.5)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-checkmark" transform="translate(7.20 10.50)" fill="#062312"/>
+  <use href="#aa2-checkmark" transform="translate(6.48 9.45)" fill="#092d18"/>
+  <use href="#aa2-checkmark" transform="translate(5.76 8.40)" fill="#0c361d"/>
+  <use href="#aa2-checkmark" transform="translate(5.04 7.35)" fill="#0e4023"/>
+  <use href="#aa2-checkmark" transform="translate(4.32 6.30)" fill="#114a29"/>
+  <use href="#aa2-checkmark" transform="translate(3.60 5.25)" fill="#14532e"/>
+  <use href="#aa2-checkmark" transform="translate(2.88 4.20)" fill="#175d34"/>
+  <use href="#aa2-checkmark" transform="translate(2.16 3.15)" fill="#19673a"/>
+  <use href="#aa2-checkmark" transform="translate(1.44 2.10)" fill="#1c703f"/>
+  <use href="#aa2-checkmark" transform="translate(0.72 1.05)" fill="#1f7a45"/>
   <!-- Thin light outer rim -->
   <use href="#aa2-checkmark" fill="none" stroke="#ecfccb" stroke-width="5.6" stroke-linejoin="miter" stroke-miterlimit="4"/>
   <!-- Forged emerald-steel body + crisp dark inner stroke -->
@@ -248,7 +282,18 @@
   <!-- ==================== 5. GENTS + BARS + ASSEMBLE ==================== -->
   <g transform="translate(0 198) skewX(-13) translate(0 -198)">
     <!-- GENTS extrusion shadow -->
-    <use href="#aa2-gents" transform="translate(3 4.5)" fill="#060c0f" opacity="0.76"/>
+    <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-gents" transform="translate(12.2 17.5)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-gents" transform="translate(7.20 10.50)" fill="#24231f"/>
+  <use href="#aa2-gents" transform="translate(6.48 9.45)" fill="#2d2c27"/>
+  <use href="#aa2-gents" transform="translate(5.76 8.40)" fill="#363530"/>
+  <use href="#aa2-gents" transform="translate(5.04 7.35)" fill="#403e38"/>
+  <use href="#aa2-gents" transform="translate(4.32 6.30)" fill="#494740"/>
+  <use href="#aa2-gents" transform="translate(3.60 5.25)" fill="#524f49"/>
+  <use href="#aa2-gents" transform="translate(2.88 4.20)" fill="#5b5851"/>
+  <use href="#aa2-gents" transform="translate(2.16 3.15)" fill="#656159"/>
+  <use href="#aa2-gents" transform="translate(1.44 2.10)" fill="#6e6a62"/>
+  <use href="#aa2-gents" transform="translate(0.72 1.05)" fill="#77736a"/>
     <!-- GENTS thin light outer rim -->
     <use filter="url(#aa3-chip)" href="#aa2-gents" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
     <!-- GENTS gunmetal face + dark inner stroke -->
@@ -273,7 +318,14 @@
     </g>
 
     <!-- Horizontal framing bars -->
-    <use href="#aa2-bars" transform="translate(2 3)" fill="#060c0f" opacity="0.72"/>
+    <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-bars" transform="translate(9.3 13.3)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-bars" transform="translate(4.32 6.30)" fill="#24231f"/>
+  <use href="#aa2-bars" transform="translate(3.60 5.25)" fill="#35332e"/>
+  <use href="#aa2-bars" transform="translate(2.88 4.20)" fill="#45433d"/>
+  <use href="#aa2-bars" transform="translate(2.16 3.15)" fill="#56534c"/>
+  <use href="#aa2-bars" transform="translate(1.44 2.10)" fill="#66635b"/>
+  <use href="#aa2-bars" transform="translate(0.72 1.05)" fill="#77736a"/>
     <use href="#aa2-bars" fill="none" stroke="url(#aa2-rim-light)" stroke-width="4.4" stroke-linejoin="miter"/>
     <rect filter="url(#aa3-stone)" x="282" y="208" width="712" height="8" fill="url(#aa2-bar-top)" stroke="#091116" stroke-width="1.8"/>
     <rect x="282" y="276" width="712" height="6" fill="url(#aa2-bar-bot)" stroke="#091116" stroke-width="1.6"/>
@@ -281,7 +333,14 @@
 
     <!-- Wide-tracked ASSEMBLE: tight emerald glow + dark frame + bright emerald-steel face -->
     <use href="#aa2-assemble" filter="url(#aa2-glow-tight)" fill="none" stroke="#22c55e" stroke-width="4" opacity="0.55"/>
-    <use href="#aa2-assemble" transform="translate(1.5 2.5)" fill="#050b0e" opacity="0.75"/>
+    <!-- extruded side walls (far to near) and a soft cast shadow -->
+  <use href="#aa2-assemble" transform="translate(9.3 13.3)" fill="#000" opacity="0.45" filter="url(#aa2-glow-soft)"/>
+  <use href="#aa2-assemble" transform="translate(4.32 6.30)" fill="#062312"/>
+  <use href="#aa2-assemble" transform="translate(3.60 5.25)" fill="#0b341c"/>
+  <use href="#aa2-assemble" transform="translate(2.88 4.20)" fill="#104626"/>
+  <use href="#aa2-assemble" transform="translate(2.16 3.15)" fill="#155731"/>
+  <use href="#aa2-assemble" transform="translate(1.44 2.10)" fill="#1a693b"/>
+  <use href="#aa2-assemble" transform="translate(0.72 1.05)" fill="#1f7a45"/>
     <!-- Thin light outer edge for near-black legibility -->
     <use href="#aa2-assemble" fill="none" stroke="#86efac" stroke-width="6.2" stroke-linejoin="miter" stroke-miterlimit="3" opacity="0.75"/>
     <!-- Crisp dark inner border for white-page legibility -->

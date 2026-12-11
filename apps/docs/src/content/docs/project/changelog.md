@@ -15,6 +15,7 @@ Dated changes to the skills, installation metadata, and documentation. Verificat
 - On a first desktop visit, the logo now plays a four-second trailer-style reveal: letterbox bars, a green glow, a slam with a flash and a small shake, and a metal light sweep. Skip it with the Skip button or Escape; replay it any time with the button at the logo's corner. Later visits show the still logo, and the reveal never plays automatically when reduced motion is on.
 - The logo is now carved stone: grey mineral faces with grain, pits and chipped edges, with green kept for the glow, the ASSEMBLE inlay and the check mark. It sits centred above the title, on phones too. The first-visit reveal is now a ten-second fullscreen trailer with huge close-ups of the lettering that ends by flying the logo into place; people who saw the earlier reveal see the new one once.
 - For the DevFest talk, the reveal plays on every load of the page until midnight Central on 2026-12-11, then goes back to playing only on a first visit.
+- The logo is now solid 3D stone: the reveal renders the lettering as extruded, bevelled stone in WebGL with moving light and real shadows, and the still logo gains side walls and a cast shadow. Browsers without WebGL2, or where the 3D part fails or loads slowly, get the 2D reveal instead.
 - Written for the DevFest talk "The Ultimate Agent Team Up." It is a draft: the instructions passed an independent two-round review against each tool's documentation, but no live run has been tested yet. [Verification](/agents-assemble/verification/)
 
 ## 2026-11-24

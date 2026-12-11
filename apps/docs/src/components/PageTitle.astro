@@ -4,13 +4,16 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 // A page can show a logo above its title with `logo: { src, alt, width, height }` in frontmatter.
 // On the first visit the logo plays a fullscreen trailer-style reveal and then flies into
 // its place above the title (overlay styles live in custom.css under `.logo-reveal`).
+// With `logo.reveal3d`, the close-ups and slam are rendered in WebGL by
+// src/scripts/logo-reveal-3d.mjs, loaded only when the reveal plays; the 2D reveal
+// below is the fallback when WebGL2 is missing or the module fails or is slow.
 const { id, entry } = Astro.locals.starlightRoute;
 const { logo } = entry.data;
 const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
 ---
 
 {logo && (
-  <div class="page-logo" data-seen-key={seenKey}>
+  <div class="page-logo" data-seen-key={seenKey} data-reveal3d={logo.reveal3d ? '' : undefined}>
     <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />
     <button class="page-logo-replay" type="button" aria-label="Replay logo animation">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 3v6h6" /></svg>
@@ -35,11 +38,12 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         { focus: [0.82, 0.41, 0.32, 0.67], from: 2300, to: 3900, zoom: [1.1, 1.02], pan: [2, -3] },
         { focus: [0.43, 0.82, 0.34, 0.37], from: 3900, to: 5700, zoom: [1.04, 1.08], pan: [0, -34] },
       ]
-      let overlay, clock, move, anims, inerted, returnFocus, remeasure
+      let overlay, clock, move, anims, inerted, returnFocus, remeasure, reveal3d, raf
 
       // Holds each layer's first and last keyframe across the whole timeline.
       const hold = ({ offset, easing, ...props }, at) => ({ ...props, offset: at })
       const run = (el, frames, timing) => {
+        if (!el) return // layers that the current mode (2D or 3D) does not build
         if (frames[0].offset > 0) frames = [hold(frames[0], 0), ...frames]
         if (frames.at(-1).offset < 1) frames = [...frames, hold(frames.at(-1), 1)]
         const animation = el.animate(frames, { duration: T, fill: "both", ...timing })
@@ -54,7 +58,26 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
       }
       const fade = (points) => points.map(([ms, opacity]) => ({ offset: at(ms), opacity }))
 
-      function build() {
+      // WebGL2 check without keeping a context alive.
+      function hasWebGL2() {
+        try {
+          const gl = document.createElement("canvas").getContext("webgl2")
+          gl?.getExtension("WEBGL_lose_context")?.loseContext()
+          return !!gl
+        } catch {
+          return false
+        }
+      }
+      // Resolves with the 3D module, or rejects if it is missing, fails or takes over 3 s.
+      const load3d = () =>
+        new Promise((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error("3D reveal timed out")), 3000)
+          const go = () => window.agentsAssembleLoad3d().then((mod) => (clearTimeout(timer), resolve(mod)), reject)
+          if (window.agentsAssembleLoad3d) go()
+          else addEventListener("agents-assemble-3d-loader", go, { once: true })
+        })
+
+      function build(mode) {
         const el = document.createElement("div")
         el.className = "logo-reveal"
         el.setAttribute("role", "dialog")
@@ -62,6 +85,15 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         el.setAttribute("aria-label", "Agents Assemble intro")
         el.style.setProperty("--logo-src", `url("${still.currentSrc || still.src}")`)
         const img = `<img alt="" src="${still.src}">`
+        if (mode === "3d") {
+          el.innerHTML = `<div class="logo-reveal-bg"></div><div class="logo-reveal-glow"></div><canvas class="logo-reveal-canvas"></canvas>
+            <div class="logo-reveal-bar logo-reveal-bar--top"></div><div class="logo-reveal-bar logo-reveal-bar--bottom"></div>
+            <p class="logo-reveal-line">In a world of too many tabs&hellip;</p>
+            <p class="logo-reveal-line">&hellip;only one reviewer can sign off.</p>
+            <div class="logo-reveal-flash"></div>
+            <button class="logo-reveal-skip" type="button">Skip intro &rsaquo;</button>`
+          return el
+        }
         el.innerHTML = `<div class="logo-reveal-bg"></div>${shots.map(() => `<div class="logo-reveal-shot">${img}</div>`).join("")}
           <div class="logo-reveal-rake"></div><div class="logo-reveal-dust">${"<i></i>".repeat(16)}</div>
           <div class="logo-reveal-bar logo-reveal-bar--top"></div><div class="logo-reveal-bar logo-reveal-bar--bottom"></div>
@@ -91,16 +123,26 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
             transformOrigin: `${x * 100}% ${y * 100}%`,
           })
         })
-        const hero = overlay.querySelector(".logo-reveal-hero")
-        const width = Math.min(w * 0.86, 1000)
-        Object.assign(hero.style, { width: `${width}px`, left: `${(w - width) / 2}px`, top: `${(h - width * ratio) / 2}px` })
         const rest = still.getBoundingClientRect()
         const landed = rest.width > 0 && rest.bottom > 0 && rest.top < h
-        const end = landed
-          ? { transform: `translate(${rest.left + rest.width / 2 - w / 2}px, ${rest.top + rest.height / 2 - h / 2}px) scale(${rest.width / width})` }
-          : { opacity: 0 }
+        let mover = overlay.querySelector(".logo-reveal-hero")
+        let end = { opacity: 0 }
+        if (mover) {
+          const width = Math.min(w * 0.86, 1000)
+          Object.assign(mover.style, { width: `${width}px`, left: `${(w - width) / 2}px`, top: `${(h - width * ratio) / 2}px` })
+          const k = rest.width / width
+          if (landed) end = { transform: `translate(${rest.left + rest.width / 2 - w / 2}px, ${rest.top + rest.height / 2 - h / 2}px) scale(${k})` }
+        } else {
+          // 3D: the canvas fills the viewport (transform origin 0 0) and the logo's
+          // front face sits in reveal3d.heroBox() at the end, so scale that box onto the still.
+          mover = overlay.querySelector(".logo-reveal-canvas")
+          reveal3d.resize()
+          const box = reveal3d.heroBox()
+          const k = rest.width / box.width
+          if (landed) end = { transform: `translate(${rest.left - box.left * k}px, ${rest.top - box.top * k}px) scale(${k})` }
+        }
         move?.cancel()
-        move = hero.animate([landed ? { transform: "none" } : { opacity: 1 }, end], {
+        move = mover.animate([landed ? { transform: "none" } : { opacity: 1 }, end], {
           delay: 8200,
           duration: 1200,
           fill: "forwards",
@@ -164,6 +206,7 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
           { offset: at(8200), opacity: 0.55 },
           { offset: at(9200), opacity: 0, transform: "scale(1)" },
         ])
+        run(q(".logo-reveal-canvas"), fade([[0, 0], [300, 0], [1000, 1], [5400, 1], [5700, 0], [6200, 0], [6250, 1]]))
         run(q(".logo-reveal-hero"), [
           { offset: at(6200), opacity: 0, transform: "scale(3.2)", easing: "cubic-bezier(0.7, 0, 0.9, 0.4)" },
           { offset: at(6550), opacity: 1, transform: "scale(1)", easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
@@ -194,6 +237,40 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         ])
       }
 
+      // Starts the timeline for whatever the overlay holds (2D layers or the 3D canvas).
+      function start() {
+        overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
+        animate()
+        layout()
+        addEventListener("resize", layout)
+        addEventListener("load", layout, { once: true })
+        if (reveal3d) raf = requestAnimationFrame(frame)
+      }
+      function frame() {
+        if (!overlay || !reveal3d) return
+        try {
+          reveal3d.render(Math.min(clock.currentTime ?? 0, T) / 1000)
+          raf = requestAnimationFrame(frame)
+        } catch {
+          finish("skip") // a render error must never leave the page covered
+        }
+      }
+      // Swaps a 3D overlay that could not start for the 2D reveal.
+      function fallBackTo2d() {
+        cancelAnimationFrame(raf)
+        for (const animation of anims) animation.cancel()
+        anims = []
+        move = null
+        clearTimeout(remeasure)
+        const next = build("2d")
+        overlay.replaceWith(next)
+        overlay = next
+        reveal3d?.dispose()
+        reveal3d = null
+        start()
+        overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
+      }
+
       function play() {
         if (overlay) return
         returnFocus = document.activeElement
@@ -201,18 +278,31 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         inerted = []
         logo.dataset.reveal = "play"
         try {
-          overlay = build()
+          const mode = "reveal3d" in logo.dataset && hasWebGL2() ? "3d" : "2d"
+          overlay = build(mode)
           document.body.append(overlay)
           inerted = [...document.body.children].filter((el) => el !== overlay && !el.inert)
           for (const el of inerted) el.inert = true
-          overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
-          animate()
-          layout()
-          addEventListener("resize", layout)
-          addEventListener("load", layout, { once: true })
           addEventListener("wheel", block, { passive: false })
           addEventListener("touchmove", block, { passive: false })
           overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
+          if (mode === "2d") return start()
+          // Black screen with Skip while the 3D module loads; Skip works throughout.
+          overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
+          const pending = overlay
+          load3d()
+            .then((mod) => {
+              if (overlay !== pending) return
+              reveal3d = mod.createReveal({ canvas: overlay.querySelector(".logo-reveal-canvas") })
+              reveal3d.render(0)
+              start()
+            })
+            .catch(() => {
+              if (overlay === pending) fallBackTo2d()
+            })
+            .catch(() => {
+              if (overlay) finish("skip")
+            })
         } catch {
           // Never leave the page covered, inert or without its logo.
           if (overlay) finish("skip")
@@ -223,6 +313,11 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
       // Skip, Escape and the natural end all land on the still page.
       function finish(reason) {
         if (!overlay) return
+        cancelAnimationFrame(raf)
+        try {
+          reveal3d?.dispose()
+        } catch {}
+        reveal3d = null
         for (const animation of anims) animation.cancel()
         overlay.remove()
         overlay = null
@@ -261,6 +356,14 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
       }
       play()
     })()
+  </script>
+)}
+{logo?.reveal3d && (
+  <script>
+    // Bundled by Astro; three.js lands in a separate chunk fetched only when the reveal calls this.
+    const w = window as unknown as { agentsAssembleLoad3d?: () => Promise<unknown> }
+    w.agentsAssembleLoad3d = () => import('../scripts/logo-reveal-3d.mjs')
+    dispatchEvent(new Event('agents-assemble-3d-loader'))
   </script>
 )}
 <Default><slot /></Default>

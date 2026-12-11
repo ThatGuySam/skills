@@ -6,6 +6,7 @@ logo:
   alt: Agents Assemble logo
   width: 1070
   height: 300
+  reveal3d: true
 ---
 
 ```bash

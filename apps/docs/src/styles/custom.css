@@ -601,6 +601,13 @@ kbd,
   inset: 0;
   background: radial-gradient(ellipse at 50% 55%, #0d1511, #020302 75%);
 }
+.logo-reveal-canvas {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: 0 0;
+  opacity: 0;
+}
 .logo-reveal-shot {
   inset: 0;
   overflow: hidden;

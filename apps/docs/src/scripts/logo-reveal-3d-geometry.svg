@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 300" fill="#000">
+<!-- Geometry only (no styling): the Agents Assemble logo shapes, grouped by part for 3D extrusion. -->
+<g data-part="ring">
+      <!-- Segment 1: Orchestrator (165 deg to 258 deg) -->
+      <path d="M57.6,185.4 A106,106 0 0 1 138.0,54.3 L142.5,75.8 A84,84 0 0 0 78.9,179.7 Z"/>
+      <!-- Segment 2: Builder (56 deg to 122 deg) -->
+      <path d="M219.3,245.9 A106,106 0 0 1 103.8,247.9 L115.5,229.2 A84,84 0 0 0 207.0,227.6 Z"/>
+      <!-- Segment 3: Reviewer (344 deg to 34 deg) -->
+      <path d="M261.9,128.8 A106,106 0 0 1 247.9,217.3 L229.6,205.0 A84,84 0 0 0 240.8,134.8 Z"/></g>
+<g data-part="heroA">
+      <path d="M188,20 H242 L235.1,81 L191.6,129.2 L198,72.4 L74,276 H32 Z"/>
+      <path d="M183.7,198.9 L227.1,151.1 L220,214 H182 Z"/></g>
+<path data-part="check" d="M126,145 L158,180 L275,50 L292,66 L158,214 L111,161 Z"/>
+<g transform="translate(0 198) skewX(-13) translate(0 -198)">
+<g data-part="gents">
+      <!-- G -->
+      <path d="M300,56 H390 L408,74 V98 H376 V82 H314 V172 H376 V144 H342 V118 H408 V180 L390,198 H300 L282,180 V74 Z"/>
+      <!-- E -->
+      <path d="M432,56 H550 V82 H464 V114 H536 V140 H464 V172 H550 V198 H432 Z"/>
+      <!-- N -->
+      <path d="M574,56 H608 L676,152 V56 H708 V198 H674 L606,102 V198 H574 Z"/>
+      <!-- T -->
+      <path d="M728,56 H854 V84 H808 V198 H774 V84 H728 Z"/>
+      <!-- S -->
+      <path d="M884,56 H976 L994,74 V94 H962 V82 H898 V114 H978 L994,130 V180 L976,198 H884 L866,180 V160 H898 V172 H962 V140 H882 L866,124 V74 Z"/></g>
+<g data-part="bars">
+      <rect x="282" y="208" width="712" height="8"/>
+      <rect x="282" y="276" width="712" height="6"/></g>
+<g data-part="assemble">
+      <!-- A -->
+      <path fill-rule="evenodd" d="M299,225 H315 L332,267 H321 L317,258 H297 L293,267 H282 Z M307,234 L300,250 H314 Z"/>
+      <!-- S -->
+      <path d="M384,225 H426 V233 H388 V242 H420 L426,248 V261 L420,267 H378 V259 H416 V250 H384 L378,244 V231 Z"/>
+      <!-- S -->
+      <path d="M478,225 H520 V233 H482 V242 H514 L520,248 V261 L514,267 H472 V259 H510 V250 H478 L472,244 V231 Z"/>
+      <!-- E -->
+      <path d="M566,225 H612 V233 H576 V242 H606 V250 H576 V259 H612 V267 H566 Z"/>
+      <!-- M -->
+      <path d="M659,225 H670 L688,249 L706,225 H717 V267 H707 V240 L692,260 H684 L669,240 V267 H659 Z"/>
+      <!-- B -->
+      <path fill-rule="evenodd" d="M764,225 H805 L811,231 V240 L806,245 L812,251 V261 L806,267 H764 Z M774,232 V242 H799 L801,240 V234 L799,232 Z M774,249 V259 H800 L802,257 V251 L800,249 Z"/>
+      <!-- L -->
+      <path d="M858,225 H868 V259 H902 V267 H858 Z"/>
+      <!-- E -->
+      <path d="M948,225 H994 V233 H958 V242 H988 V250 H958 V259 H994 V267 H948 Z"/></g>
+</g>
+</svg>
