@@ -7,6 +7,11 @@ Dated changes to the skills, installation metadata, and documentation. Verificat
 
 ## 2026-12-11
 
+### Prompt migration and audience checks
+
+- Zach Prompting adds [GPT-6.3 Astra migration guidance](https://developers.openai.com/api/docs/guides/latest-model), including saved sessions and tests for removing broad instructions one at a time.
+- Sam’s Status rechecks disputed labels against the requested delivery phase. Sam’s Gen Writing uses supplied evidence first and separates editorial notes from public copy. These changes have no measured performance claim.
+
 ### Agents Assemble joins the collection
 
 - Team up a small group of AI agents for one task: a contract with acceptance checks, the fewest roles that fit, a Mermaid diagram of the team before anyone starts, real sub-agents, and an independent reviewer who must accept the exact final version. Install it with `npx skills add ThatGuySam/skills --skill agents-assemble`. The collection bundle is now 0.19.0. [Install and use](/agents-assemble/introduction/)

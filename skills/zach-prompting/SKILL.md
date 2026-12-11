@@ -39,6 +39,7 @@ Do not force a small prompt into a large template. For complex artifacts, use th
 - Define when to retry, use a fallback, ask for missing input, abstain, or finish. Separate ordinary obstacles to diagnose and work through, such as errors, timeouts, and empty results, from deliberate blockers to leave alone and report, such as protected files, withheld access, and guardrails.
 - Carry the active goal through follow-up questions and corrections; replace it only when the user cancels or changes the objective. Finish authorized work before asking for a decision that remains blocked.
 - Treat the request or approved plan as the scope: do not narrow, widen, or swap it. When one part is blocked, finish the others and name what was left out. Report unrequested fixes or extras as follow-ups.
+- If a chosen method fails, try another authorized route to the same outcome. Ask before substituting a different deliverable.
 - An announced next step for authorized work should be done, not described. A progress report is not proof of completion.
 
 ### Boundaries and autonomy
@@ -55,6 +56,7 @@ Do not force a small prompt into a large template. For complex artifacts, use th
 
 - Define which claims need support and what sufficient evidence means.
 - Treat missing evidence as unknown, not as proof of absence.
+- When a user questions a result, check the disputed point against the evidence. Explain what still holds, investigate uncertainty, and correct specific errors. A question alone does not request an edit.
 - Separate retrieved fact, user-provided fact, inference, and creative wording.
 - Ground progress and completion claims in current tool results. Count a check only if it exercised the changed behavior; a syntax-only check or one that failed to start does not. Report failed, skipped, unverified, and completed checks plainly, and scale testing to the risk of the change.
 - Never invent names, dates, metrics, outcomes, capabilities, citations, or test results to strengthen an artifact.
@@ -74,12 +76,13 @@ Do not force a small prompt into a large template. For complex artifacts, use th
 - Prefer clear sentences over fragments, jargon, or dense shorthand.
 - Have final reports and handoffs make sense to a reader who has not seen the work: key points first, and no labels or abbreviations coined during the run.
 - State when prose, lists, or tables fit the reader instead of banning or demanding formatting; model defaults differ.
-- For long runs a person follows, say when progress updates should appear and what they contain rather than suppressing narration.
+- For visible long runs, specify a cadence and report meaningful findings or changes of plan. Skip unchanged waiting updates unless the user needs a heartbeat.
+- For messages written on someone’s behalf, name the audience and purpose. Keep internal context out of the message unless the recipient needs it and disclosure is authorized.
 - Do not ask the model to expose, reproduce, or transcribe private chain-of-thought. Request conclusions, evidence, assumptions, and concise rationale instead.
 
 ## Keep vendor guidance conditional
 
-Read the relevant section of [vendor guidance](references/vendor-guidance.md) for model-specific prompting or migration, debugging a failure on a named model, reasoning or effort settings, long-run runtime behavior, rolling out a changed prompt to live conversations, or source-backed rationale. For GPT-6.2 Astra or Sol, use the November 17 section of that reference. Verify current guidance for the exact target model and runtime before applying provider controls.
+Read the relevant section of [vendor guidance](references/vendor-guidance.md) for model-specific prompting or migration, debugging a failure on a named model, reasoning or effort settings, long-run runtime behavior, rolling out a changed prompt to live conversations, or source-backed rationale. For GPT-6.3 Astra, start with the 6.3 migration and prompt trials. Use the separate 6.2 section for GPT-6.2 Astra or Sol. Verify current guidance for the exact target model and runtime before applying provider controls.
 
 Do not copy model-specific settings into a general artifact unless the named runtime uses them. Prefer shared behavioral rules in portable skills and keep provider controls in scoped sections. To change how much a model thinks, use the runtime's reasoning or effort setting rather than prompt wording. Add a vendor's sample prompt only for a behavior observed on the target model, and measure its effect and its token cost.
 

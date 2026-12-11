@@ -46,4 +46,4 @@ Explain 🐌 as "likely stale" in the compact legend. It is a separate freshness
 
 ## Finish the View
 
-Render the tree with brief parent summaries and helpful source IDs. Put clickable source links below it, outside the code block. Mention material access gaps briefly. When the user asks about a Needs Info or stale item, explain the gap or evidence and update the view from any new information.
+Render the tree with brief parent summaries and helpful source IDs. Put clickable source links below it, outside the code block. Mention material access gaps briefly. When someone questions a label, recheck the relevant source and explain the evidence. Change the label when the facts or completion criteria change. For example, a merge can establish “ready for review” while a request for production status still needs deployment evidence.

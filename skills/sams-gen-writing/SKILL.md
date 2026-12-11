@@ -29,7 +29,7 @@ Infer the mode from the request. Ask only when a wrong guess would change what g
 
 1. **Judge purpose and value, not production method.** Google's spam policy targets unoriginal pages made mainly to manipulate rankings, however they are made. AI use is neither a violation nor a defense.
 2. **Write for readers who would arrive directly.** Do not produce a separate version for LLMs or AI features, split pages into "bite-sized chunks" for machines, chase word counts, or change dates without substantive changes.
-3. **Add what the model cannot.** Ask the user for first-hand experience, original data, photos, testing, local knowledge, or expert judgment. Apply the "anyone could have written this" test to every section. If the user has none, say the page is a commodity summary and recommend not publishing it or merging it.
+3. **Add what the model cannot.** Use relevant first-hand experience, original data, photos, testing, local knowledge, or expert judgment already supplied. Ask only for missing material that would change the page. Apply the "anyone could have written this" test to every section. If the user has none, say the page is a commodity summary and recommend not publishing it or merging it.
 4. **Never fabricate the human layer.** Do not invent experience, test results, quotes, customer reviews, statistics, credentials, author names, or headshots. Insert `[NEEDS: …]` markers for material only the user can supply. Fabricated creator profiles are deceptive under Google's guidance; decline that part and offer the honest version.
 5. **Require human review before publishing.** Every claim needs a source or a named human check. Review title elements, meta descriptions, structured data, and image alt text as well as body text, because they can appear in Search results.
 6. **Treat scale as the main risk multiplier.** Many pages from templates, feeds, scraped or stitched sources, translations, or synonym swaps need a per-page answer to "what does this page add?" Prefer fewer, better pages. Recommend excluding low-value generated sections from Search.
@@ -49,6 +49,8 @@ Read [Google policy](references/google-policy.md) for formal requirements and [S
 - This skill covers Google Search. Do not assume the same rules for other search engines or AI assistants.
 
 ## Output
+
+For a draft, identify the reader and what they need to decide or do. Use internal notes to guide the draft. Keep private details and editorial discussion out of public copy. Put verification questions in the review sheet and retain required disclosures and visible gap markers in the draft.
 
 Match the mode and the user's format. Include only what helps:
 

@@ -63,13 +63,15 @@ These are cross-source editorial conclusions, not claims that the vendors use id
 
 ## Keep model-specific advice conditional
 
-### OpenAI GPT-6 family
+### OpenAI GPT-6.3 Astra
 
-GPT-6 Astra is the highest-intelligence model. GPT-6.1 Sol balances speed and cost near Astra, GPT-6.1 Terra targets visual reasoning, computer use, and writing, and GPT-6 Luna handles focused, high-volume work. Effort support differs: 6.1 Sol and Astra do not accept `none`, while 6.1 Terra, GPT-6 Sol, and Luna do. Tool calling with reasoning requires the Responses API. Reusable prompt objects shut down November 30, 2026.
+When migrating from 6.2 Astra, keep the prompt and supported effort settings fixed for the first run. Check for Pro mode and Ultrafast service before switching. An existing Agents API session needs its own update even if you already changed the saved agent. See [OpenAI’s migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra).
 
-A November 11, 2026 recheck found no new OpenAI prompting guidance. GPT-6 Rosalind and GPT-6 Cyber are new, and the Using GPT-6 page gives no prompting guidance for either.
+Then try removing one broad instruction at a time. For example, drop a blanket summary rule and check that a one-line status still conveys the key fact. Keep required formats and project conventions. Repeat the same cases at production effort.
 
-OpenAI's observed prompting behaviors come from Astra. It asks more clarifying questions, reacts strongly to conflicting skill files, favors lists and tables, delegates less than some workflows want, and tests thoroughly. The guide recommends auditing loaded instructions, requesting approval only after preparing reviewable work, specifying prose where needed, and skipping tests for low-impact changes. Test these candidates separately on each target model.
+### Earlier OpenAI GPT-6 models
+
+OpenAI’s original GPT-6 Astra guidance describes a model that asks more clarifying questions, reacts strongly to conflicting skill files, favors lists and tables, delegates less than some workflows want, and tests thoroughly. The guide recommends auditing loaded instructions, requesting approval only after preparing reviewable work, specifying prose where needed, and skipping tests for low-impact changes. Test these candidates separately on each target model.
 
 ### OpenAI GPT-5.6
 

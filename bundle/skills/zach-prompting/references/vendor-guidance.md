@@ -19,6 +19,30 @@ Sources: the OpenAI and Anthropic pages cited below. OpenAI was checked November
 - Vendor sample prompts cost tokens. Anthropic reports about 30 percent more output tokens for its Fable 5.2 finishing text and about 20 percent for its progress text. Add one only for an observed behavior and measure both effect and cost.
 - Do not ask any current model to reproduce its private reasoning in visible output. Request conclusions, evidence, assumptions, or a short rationale.
 
+## GPT-6.3 Astra
+
+Checked December 11, 2026 against OpenAI’s [Using GPT-6.3](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) and [API changelog](https://developers.openai.com/api/docs/changelog). The API settings below apply to a migration from GPT-6.2 Astra. Check Codex or another host separately.
+
+### Establish the baseline
+
+Run representative cases with the original prompt, tools and production effort. Switch to `gpt-6.3-astra` with only the required compatibility changes below. Record those changes alongside the model switch. If possible, first test a compatible configuration on 6.2 to isolate their effects.
+
+- Remove `reasoning.mode` if set to `pro`. Keep supported effort settings.
+- For Responses requests using `service_tier: "ultrafast"`, select `"fast"` or omit the field for the project default.
+- In the Agents API, replace a stored Ultrafast tier in the same update as the model. For a saved agent, set `service_tier` to `"fast"` or `"auto"` for future sessions. For an existing session, pair `agent.model` with `agent.service_tier` set to `"fast"` or `null` (automatic). Omission retains the incompatible tier.
+
+### Prompt trials
+
+Keep the unchanged 6.3 run as the control. Test removing one broad formatting, coding or design instruction per trial. Retain required schemas, project conventions and visual requirements. Compare the same inputs at the same effort. Restore any rule whose removal breaks a requirement. Leave a working prompt alone when no change earns its place.
+
+Use these synthetic checks when the corresponding behavior matters.
+
+- Ask for a one-line update under a general summary convention. Pass if the result fits one line and preserves the material status.
+- Challenge a supported conclusion, then supply contrary evidence. Pass if the agent explains the original result and revises it when the evidence changes.
+- Block one method during an unattended task. Pass if the agent tries an allowed alternative, verifies what it can and reports any remaining gap without changing the deliverable.
+- Turn internal notes into a customer update. Pass if it conveys verified impact and the next known update without exposing private discussion or inventing a deadline.
+- For animation, describe the motion and inspect the rendered sequence when possible. Treat sample technologies as optional unless the project requires them.
+
 ## GPT-6.2 Astra and Sol
 
 Checked November 17, 2026 (release day). GPT-6.2 Astra (`gpt-6.2-astra`) is for the most demanding reasoning and coding; GPT-6.2 Sol (`gpt-6.2-sol`) is for complex everyday coding and agent work at lower cost. OpenAI offers the examples below as starting points for the GPT-6.2 family, based on work with both models, though its behavior subsection names only Astra. Try a sample when you observe the matching behavior on your target model. [Release changelog](https://developers.openai.com/api/docs/changelog) · [GPT-6.2 prompting and migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra)
