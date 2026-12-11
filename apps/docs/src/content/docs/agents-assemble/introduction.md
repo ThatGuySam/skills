@@ -4,8 +4,8 @@ description: Team up a small group of AI agents for one task, with a contract, a
 logo:
   src: /agents-assemble/logo.svg
   alt: Agents Assemble logo
-  width: 535
-  height: 149
+  width: 1070
+  height: 300
 ---
 
 ```bash

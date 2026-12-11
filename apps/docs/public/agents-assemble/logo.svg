@@ -1,34 +1,264 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 535 149" role="img" aria-labelledby="aa-title">
-  <title id="aa-title">Agents Assemble logo</title>
-  <!-- Original mark for the agents-assemble skill. A ring in three segments is the
-       team; the three nodes are the orchestrator, builder and reviewer; the check
-       that breaks out of the ring is the reviewer's sign-off. Letters are stroked
-       paths, so the file needs no fonts. Colors are mid-tones that hold up on both
-       the dark and the light theme. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 300" role="img" aria-labelledby="aa2-title">
+  <title id="aa2-title">Agents Assemble logo</title>
+  <!-- Parody cinematic forged-metal lockup for Agents Assemble.
+       Three-segment broken ring = orchestrator, builder, reviewer.
+       Breakout check mark = reviewer sign-off slashing through the hero A.
+       Pure vector paths (no fonts, no rasters). Designed for both near-black (#0b0b12)
+       and white pages via a thin light outer rim paired with a dark inner bevel stroke. -->
   <defs>
-    <linearGradient id="aa-heat" gradientUnits="userSpaceOnUse" x1="0" y1="149" x2="535" y2="0">
-      <stop offset="0" stop-color="#e5343f"/>
-      <stop offset="1" stop-color="#f97316"/>
+    <!-- Soft emerald aura for rim glow and inner ring backlight -->
+    <filter id="aa2-glow-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1070" height="300">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="aa2-glow-tight" filterUnits="userSpaceOnUse" x="0" y="0" width="1070" height="300">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+
+    <!-- Backlit emerald portal glow behind the A and three-segment ring -->
+    <radialGradient id="aa2-portal-glow" gradientUnits="userSpaceOnUse" cx="164" cy="154" r="112">
+      <stop offset="0%" stop-color="#bbf7d0" stop-opacity="0.62"/>
+      <stop offset="32%" stop-color="#22c55e" stop-opacity="0.46"/>
+      <stop offset="68%" stop-color="#059669" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Thin bright outer rim-light gradient (acid-green silver at top to rich emerald below) -->
+    <linearGradient id="aa2-rim-light" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="282">
+      <stop offset="0%" stop-color="#ecfccb"/>
+      <stop offset="22%" stop-color="#86efac"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="85%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#4ade80"/>
     </linearGradient>
-    <!-- Trims the pointed joins of N and M flat at cap height and baseline. -->
-    <clipPath id="aa-caps-1">
-      <rect x="0" y="8" width="535" height="78.5"/>
-    </clipPath>
-    <clipPath id="aa-caps-2">
-      <rect x="0" y="99.5" width="535" height="41.19"/>
-    </clipPath>
+
+    <!-- Hero A and ring outer forged-gunmetal bevel gradient -->
+    <linearGradient id="aa2-hero-metal" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="276">
+      <stop offset="0%" stop-color="#b8ced4"/>
+      <stop offset="13%" stop-color="#6b7f88"/>
+      <stop offset="46%" stop-color="#2f3c44"/>
+      <stop offset="50%" stop-color="#11191f"/>
+      <stop offset="78%" stop-color="#233037"/>
+      <stop offset="93%" stop-color="#2c4a3c"/>
+      <stop offset="100%" stop-color="#4a7c60"/>
+    </linearGradient>
+
+    <!-- Inner beveled facet of the three-segment ring catching emerald backlight -->
+    <linearGradient id="aa2-ring-inner" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="250">
+      <stop offset="0%" stop-color="#8bb89f"/>
+      <stop offset="28%" stop-color="#3b5e4e"/>
+      <stop offset="52%" stop-color="#172822"/>
+      <stop offset="82%" stop-color="#284c3c"/>
+      <stop offset="100%" stop-color="#52916c"/>
+    </linearGradient>
+
+    <!-- GENTS forged gunmetal bevel gradient with metallic horizon split -->
+    <linearGradient id="aa2-gunmetal" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="198">
+      <stop offset="0%" stop-color="#b2c7ce"/>
+      <stop offset="15%" stop-color="#61747d"/>
+      <stop offset="47%" stop-color="#2e3b42"/>
+      <stop offset="51%" stop-color="#131b20"/>
+      <stop offset="82%" stop-color="#222e35"/>
+      <stop offset="100%" stop-color="#39604d"/>
+    </linearGradient>
+
+    <!-- Breakout check mark forged emerald-steel base and bright upper bevel facet -->
+    <linearGradient id="aa2-check-base" gradientUnits="userSpaceOnUse" x1="114" y1="196" x2="292" y2="52">
+      <stop offset="0%" stop-color="#134e32"/>
+      <stop offset="45%" stop-color="#16a34a"/>
+      <stop offset="82%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#bef264"/>
+    </linearGradient>
+    <linearGradient id="aa2-check-hi" gradientUnits="userSpaceOnUse" x1="122" y1="184" x2="286" y2="50">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#bbf7d0" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#f7fee7" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Specular chiseled top-bevel highlight stroke -->
+    <linearGradient id="aa2-bevel-hi" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="216">
+      <stop offset="0%" stop-color="#f0fdf4" stop-opacity="0.92"/>
+      <stop offset="40%" stop-color="#bbf7d0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Horizontal bar forged steel + emerald edge gradients -->
+    <linearGradient id="aa2-bar-top" gradientUnits="userSpaceOnUse" x1="0" y1="208" x2="0" y2="216">
+      <stop offset="0%" stop-color="#bbf7d0"/>
+      <stop offset="35%" stop-color="#475b61"/>
+      <stop offset="65%" stop-color="#182328"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <linearGradient id="aa2-bar-bot" gradientUnits="userSpaceOnUse" x1="0" y1="276" x2="0" y2="282">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="45%" stop-color="#35464c"/>
+      <stop offset="100%" stop-color="#152226"/>
+    </linearGradient>
+
+    <!-- ASSEMBLE luminous emerald-steel subtitle gradient -->
+    <linearGradient id="aa2-sub-metal" gradientUnits="userSpaceOnUse" x1="0" y1="225" x2="0" y2="267">
+      <stop offset="0%" stop-color="#ecfccb"/>
+      <stop offset="26%" stop-color="#86efac"/>
+      <stop offset="52%" stop-color="#22c55e"/>
+      <stop offset="78%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+
+    <!-- Reusable geometry: 3-segment ring (center 160,158; R_out=106, R_in=84) -->
+    <g id="aa2-ring-segments">
+      <!-- Segment 1: Orchestrator (165 deg to 258 deg) -->
+      <path d="M57.6,185.4 A106,106 0 0 1 138.0,54.3 L142.5,75.8 A84,84 0 0 0 78.9,179.7 Z"/>
+      <!-- Segment 2: Builder (56 deg to 122 deg) -->
+      <path d="M219.3,245.9 A106,106 0 0 1 103.8,247.9 L115.5,229.2 A84,84 0 0 0 207.0,227.6 Z"/>
+      <!-- Segment 3: Reviewer (344 deg to 34 deg) -->
+      <path d="M261.9,128.8 A106,106 0 0 1 247.9,217.3 L229.6,205.0 A84,84 0 0 0 240.8,134.8 Z"/>
+    </g>
+
+    <!-- Reusable geometry: Hero A (slashed diagonally on right leg for check mark) -->
+    <g id="aa2-hero-a">
+      <path d="M188,20 H242 L235.1,81 L191.6,129.2 L198,72.4 L74,276 H32 Z"/>
+      <path d="M183.7,198.9 L227.1,151.1 L220,214 H182 Z"/>
+    </g>
+
+    <!-- Reusable geometry: Breakout Check Mark (reviewer sign-off) -->
+    <path id="aa2-checkmark" d="M126,145 L158,180 L275,50 L292,66 L158,214 L111,161 Z"/>
+
+    <!-- Reusable geometry: GENTS in upright local coords (skewed -13 deg around y=198) -->
+    <g id="aa2-gents">
+      <!-- G -->
+      <path d="M300,56 H390 L408,74 V98 H376 V82 H314 V172 H376 V144 H342 V118 H408 V180 L390,198 H300 L282,180 V74 Z"/>
+      <!-- E -->
+      <path d="M432,56 H550 V82 H464 V114 H536 V140 H464 V172 H550 V198 H432 Z"/>
+      <!-- N -->
+      <path d="M574,56 H608 L676,152 V56 H708 V198 H674 L606,102 V198 H574 Z"/>
+      <!-- T -->
+      <path d="M728,56 H854 V84 H808 V198 H774 V84 H728 Z"/>
+      <!-- S -->
+      <path d="M884,56 H976 L994,74 V94 H962 V82 H898 V114 H978 L994,130 V180 L976,198 H884 L866,180 V160 H898 V172 H962 V140 H882 L866,124 V74 Z"/>
+    </g>
+
+    <!-- Reusable geometry: horizontal bars framing ASSEMBLE -->
+    <g id="aa2-bars">
+      <rect x="282" y="208" width="712" height="8"/>
+      <rect x="282" y="276" width="712" height="6"/>
+    </g>
+
+    <!-- Reusable geometry: wide-tracked ASSEMBLE (y=225..267, x=282..994) -->
+    <g id="aa2-assemble">
+      <!-- A -->
+      <path fill-rule="evenodd" d="M299,225 H315 L332,267 H321 L317,258 H297 L293,267 H282 Z M307,234 L300,250 H314 Z"/>
+      <!-- S -->
+      <path d="M384,225 H426 V233 H388 V242 H420 L426,248 V261 L420,267 H378 V259 H416 V250 H384 L378,244 V231 Z"/>
+      <!-- S -->
+      <path d="M478,225 H520 V233 H482 V242 H514 L520,248 V261 L514,267 H472 V259 H510 V250 H478 L472,244 V231 Z"/>
+      <!-- E -->
+      <path d="M566,225 H612 V233 H576 V242 H606 V250 H576 V259 H612 V267 H566 Z"/>
+      <!-- M -->
+      <path d="M659,225 H670 L688,249 L706,225 H717 V267 H707 V240 L692,260 H684 L669,240 V267 H659 Z"/>
+      <!-- B -->
+      <path fill-rule="evenodd" d="M764,225 H805 L811,231 V240 L806,245 L812,251 V261 L806,267 H764 Z M774,232 V242 H799 L801,240 V234 L799,232 Z M774,249 V259 H800 L802,257 V251 L800,249 Z"/>
+      <!-- L -->
+      <path d="M858,225 H868 V259 H902 V267 H858 Z"/>
+      <!-- E -->
+      <path d="M948,225 H994 V233 H958 V242 H988 V250 H958 V259 H994 V267 H948 Z"/>
+    </g>
   </defs>
-  <g fill="none" stroke-width="12">
-    <path stroke="#6f7b90" d="M122,57.9A55,55 0 0 1 82.44,132.3"/>
-    <path stroke="#f97316" d="M59.56,132.3A55,55 0 0 1 18.69,61.5"/>
-    <path stroke="#e5343f" d="M30.13,41.7A55,55 0 0 1 111.87,41.7"/>
+
+  <!-- ==================== 1. ATMOSPHERIC EMERALD BACKLIGHT ==================== -->
+  <circle cx="164" cy="154" r="112" fill="url(#aa2-portal-glow)"/>
+
+  <g filter="url(#aa2-glow-soft)" opacity="0.52" fill="none" stroke="#22c55e" stroke-linejoin="miter" stroke-miterlimit="3">
+    <use href="#aa2-ring-segments" stroke-width="8"/>
+    <use href="#aa2-hero-a" stroke-width="8"/>
+    <use href="#aa2-checkmark" stroke="#4ade80" stroke-width="10"/>
+    <g transform="translate(0 198) skewX(-13) translate(0 -198)">
+      <use href="#aa2-gents" stroke-width="7"/>
+      <use href="#aa2-bars" stroke-width="4"/>
+    </g>
   </g>
-  <circle cx="71" cy="133.5" r="7.5" fill="#f97316"/>
-  <circle cx="23.37" cy="51" r="7.5" fill="#e5343f"/>
-  <circle cx="118.63" cy="51" r="7.5" fill="#6f7b90"/>
-  <path fill="none" stroke="url(#aa-heat)" stroke-width="15" stroke-miterlimit="6" d="M43.5,76.5L64.4,98.3L124.9,22.4"/>
-  <g fill="none" stroke-miterlimit="8" transform="translate(31.7 0) skewX(-12)">
-    <path clip-path="url(#aa-caps-1)" stroke="url(#aa-heat)" stroke-width="12.5" d="M166,80.25V26.25L178,14.25H196L208,26.25V80.25M166,53.25H208M265.6,29.85V26.25L253.6,14.25H235.6L223.6,26.25V68.25L235.6,80.25H253.6L265.6,68.25V50.25H245.2M319.6,14.25H281.2V80.25H319.6M281.2,47.25H312.4M335.2,80.25V14.25L377.2,80.25V14.25M392.8,14.25H434.8M413.8,14.25V80.25M492.4,29.85V26.25L480.4,14.25H462.4L450.4,26.25V35.25L462.4,47.25H480.4L492.4,59.25V68.25L480.4,80.25H462.4L450.4,68.25V64.65"/>
-    <path clip-path="url(#aa-caps-2)" stroke="#6f7b90" stroke-width="7" d="M166,137.19V109.22L172.22,103H181.54L187.76,109.22V137.19M166,123.21H187.76M231.28,111.08V109.22L225.06,103H215.74L209.52,109.22V113.88L215.74,120.1H225.06L231.28,126.31V130.98L225.06,137.19H215.74L209.52,130.98V129.11M274.8,111.08V109.22L268.58,103H259.26L253.04,109.22V113.88L259.26,120.1H268.58L274.8,126.31V130.98L268.58,137.19H259.26L253.04,130.98V129.11M316.45,103H296.56V137.19H316.45M296.56,120.1H312.72M338.21,137.19V103L352.2,121.65L366.19,103V137.19M387.95,120.1H404.43L409.71,114.81V109.22L403.49,103H387.95V137.19H403.49L409.71,130.98V125.38L404.43,120.1M431.47,103V137.19H450.75M492.4,103H472.51V137.19H492.4M472.51,120.1H488.67"/>
+
+  <!-- ==================== 2. THREE-SEGMENT RING ==================== -->
+  <!-- Extrusion shadow for 3D depth and crisp grounding on light pages -->
+  <use href="#aa2-ring-segments" transform="translate(2.5 4)" fill="#060c0f" opacity="0.72"/>
+  <!-- Thin light emerald-silver outer rim -->
+  <use href="#aa2-ring-segments" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <!-- Forged gunmetal face + dark inner stroke -->
+  <use href="#aa2-ring-segments" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <!-- Inner chiseled ring facets (R=84..95) catching emerald portal bounce -->
+  <g fill="url(#aa2-ring-inner)" opacity="0.92">
+    <path d="M68.2,182.6 A95,95 0 0 1 140.2,65.1 L142.5,75.8 A84,84 0 0 0 78.9,179.7 Z"/>
+    <path d="M213.1,236.8 A95,95 0 0 1 109.7,238.6 L115.5,229.2 A84,84 0 0 0 207.0,227.6 Z"/>
+    <path d="M251.3,131.8 A95,95 0 0 1 238.8,211.1 L229.6,205.0 A84,84 0 0 0 240.8,134.8 Z"/>
+  </g>
+  <!-- Crisp metallic center ridge + inner neon-emerald bounce arc on all three segments -->
+  <g fill="none" stroke-linecap="butt">
+    <path stroke="#d9f99d" stroke-width="1.8" opacity="0.7" d="M68.2,182.6 A95,95 0 0 1 140.2,65.1 M213.1,236.8 A95,95 0 0 1 109.7,238.6 M251.3,131.8 A95,95 0 0 1 238.8,211.1"/>
+    <path stroke="#4ade80" stroke-width="2.2" opacity="0.88" d="M78.9,179.7 A84,84 0 0 1 142.5,75.8 M207.0,227.6 A84,84 0 0 1 115.5,229.2 M240.8,134.8 A84,84 0 0 1 229.6,205.0"/>
+  </g>
+
+  <!-- ==================== 3. HERO A ==================== -->
+  <use href="#aa2-hero-a" transform="translate(3 4.5)" fill="#060c0f" opacity="0.78"/>
+  <!-- Thin light outer edge -->
+  <use href="#aa2-hero-a" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <!-- Gunmetal face + dark inner stroke -->
+  <use href="#aa2-hero-a" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <!-- Chiseled bevel facets and specular highlights on Hero A -->
+  <path fill="#e2f7ec" opacity="0.14" d="M189.5,22 H240 L234,79 L197,70 L53,274 H35 Z"/>
+  <path fill="none" stroke="url(#aa2-bevel-hi)" stroke-width="2.6" stroke-linejoin="miter" d="M39,272 L191,24 H238"/>
+  <path fill="none" stroke="#4ade80" stroke-width="2" opacity="0.72" d="M77,269 L196,74 M194,125 L233,82 M186,198 L225,155"/>
+
+  <!-- ==================== 4. BREAKOUT CHECK MARK ==================== -->
+  <use href="#aa2-checkmark" filter="url(#aa2-glow-tight)" fill="none" stroke="#86efac" stroke-width="5" opacity="0.65"/>
+  <use href="#aa2-checkmark" transform="translate(2.5 4)" fill="#050b0d" opacity="0.82"/>
+  <!-- Thin light outer rim -->
+  <use href="#aa2-checkmark" fill="none" stroke="#ecfccb" stroke-width="5.6" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <!-- Forged emerald-steel body + crisp dark inner stroke -->
+  <use href="#aa2-checkmark" fill="url(#aa2-check-base)" stroke="#081210" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <!-- Upper-left 3D chiseled bevel plane splitting the check mark down its ridge -->
+  <path fill="url(#aa2-check-hi)" d="M126,145 L158,180 L275,50 L283.5,58 L158,197 L118.5,153 Z"/>
+  <path fill="none" stroke="#f7fee7" stroke-width="1.6" opacity="0.85" d="M119,153 L158,197 L283,58"/>
+
+  <!-- ==================== 5. GENTS + BARS + ASSEMBLE ==================== -->
+  <g transform="translate(0 198) skewX(-13) translate(0 -198)">
+    <!-- GENTS extrusion shadow -->
+    <use href="#aa2-gents" transform="translate(3 4.5)" fill="#060c0f" opacity="0.76"/>
+    <!-- GENTS thin light outer rim -->
+    <use href="#aa2-gents" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    <!-- GENTS gunmetal face + dark inner stroke -->
+    <use href="#aa2-gents" fill="url(#aa2-gunmetal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+
+    <!-- GENTS chiseled top-edge specular bevel highlights -->
+    <g fill="none" stroke="url(#aa2-bevel-hi)" stroke-width="2.4" stroke-linejoin="miter">
+      <!-- G -->
+      <path d="M286,178 V76 L302,60 H388 L404,76 M346,122 H404"/>
+      <!-- E -->
+      <path d="M436,194 V60 H546 M468,118 H532 M468,176 H546"/>
+      <!-- N -->
+      <path d="M578,194 V60 H606 L672,153 M680,152 V60 H704"/>
+      <!-- T -->
+      <path d="M732,80 V60 H850 M778,84 V194"/>
+      <!-- S -->
+      <path d="M870,122 V76 L886,60 H974 L990,76 M900,118 H976 L990,132 V178 M898,176 H962"/>
+    </g>
+    <!-- GENTS subtle lower emerald rim bounce -->
+    <g fill="none" stroke="#4ade80" stroke-width="1.8" opacity="0.58">
+      <path d="M302,194 H388 M436,194 H546 M578,194 H602 M676,194 H704 M778,194 H804 M886,194 H974"/>
+    </g>
+
+    <!-- Horizontal framing bars -->
+    <use href="#aa2-bars" transform="translate(2 3)" fill="#060c0f" opacity="0.72"/>
+    <use href="#aa2-bars" fill="none" stroke="url(#aa2-rim-light)" stroke-width="4.4" stroke-linejoin="miter"/>
+    <rect x="282" y="208" width="712" height="8" fill="url(#aa2-bar-top)" stroke="#091116" stroke-width="1.8"/>
+    <rect x="282" y="276" width="712" height="6" fill="url(#aa2-bar-bot)" stroke="#091116" stroke-width="1.6"/>
+    <path fill="none" stroke="#ecfccb" stroke-width="1.4" opacity="0.82" d="M285,210 H991 M285,277.8 H991"/>
+
+    <!-- Wide-tracked ASSEMBLE: tight emerald glow + dark frame + bright emerald-steel face -->
+    <use href="#aa2-assemble" filter="url(#aa2-glow-tight)" fill="none" stroke="#22c55e" stroke-width="4" opacity="0.55"/>
+    <use href="#aa2-assemble" transform="translate(1.5 2.5)" fill="#050b0e" opacity="0.75"/>
+    <!-- Thin light outer edge for near-black legibility -->
+    <use href="#aa2-assemble" fill="none" stroke="#86efac" stroke-width="6.2" stroke-linejoin="miter" stroke-miterlimit="3" opacity="0.75"/>
+    <!-- Crisp dark inner border for white-page legibility -->
+    <use href="#aa2-assemble" fill="none" stroke="#081215" stroke-width="3.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    <!-- Luminous emerald-steel fill -->
+    <use href="#aa2-assemble" fill="url(#aa2-sub-metal)"/>
   </g>
 </svg>
