@@ -247,10 +247,15 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         still.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" })
       })
 
+      // DevFest demo day: play on every load until midnight Central, then go back to
+      // first visit only. This constant and its check can be deleted after that date.
+      const PLAY_EVERY_LOAD_UNTIL = Date.parse("2026-12-12T06:00:00Z")
+
       if (reduce.matches) return
       try {
-        if (localStorage.getItem(logo.dataset.seenKey)) return
+        const seen = localStorage.getItem(logo.dataset.seenKey)
         localStorage.setItem(logo.dataset.seenKey, "1")
+        if (seen && Date.now() >= PLAY_EVERY_LOAD_UNTIL) return
       } catch {
         return
       }
