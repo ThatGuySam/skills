@@ -2,8 +2,76 @@
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
 // A page can show a logo above its title with `logo: { src, alt, width, height }` in frontmatter.
-const { logo } = Astro.locals.starlightRoute.entry.data;
+// On the first desktop visit the logo plays a short trailer-style reveal (styles in custom.css).
+const { id, entry } = Astro.locals.starlightRoute;
+const { logo } = entry.data;
+const seenKey = `${id.split('/')[0]}-reveal-seen`;
 ---
 
-{logo && <img class="page-logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />}
+{logo && (
+  <div class="page-logo" data-seen-key={seenKey} style={`--logo-src: url(${logo.src})`}>
+    <div class="page-logo-stage">
+      <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />
+      <span class="page-logo-fx" aria-hidden="true">
+        <span class="page-logo-glow"></span><span class="page-logo-sweep"></span><span class="page-logo-streak"></span><span class="page-logo-flash"></span>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+    <span class="page-logo-bars" aria-hidden="true"></span>
+    <span class="page-logo-tag" aria-hidden="true">In a world of too many tabs&hellip;</span>
+    <button class="page-logo-skip" type="button" aria-label="Skip logo animation">Skip &rsaquo;</button>
+    <button class="page-logo-replay" type="button" aria-label="Replay logo animation">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 3v6h6" /></svg>
+    </button>
+  </div>
+)}
+{logo && (
+  <script is:inline>
+    // Runs right after the logo markup, before first paint, so a returning
+    // visitor never sees a frame of the animation.
+    (() => {
+      const logo = document.currentScript.previousElementSibling
+      const skip = logo.querySelector(".page-logo-skip")
+      const replay = logo.querySelector(".page-logo-replay")
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)")
+
+      const finish = () => {
+        if (logo.dataset.reveal !== "play") return
+        const refocus = document.activeElement === skip
+        delete logo.dataset.reveal
+        if (refocus) replay.focus()
+      }
+      const play = () => {
+        delete logo.dataset.reveal
+        void logo.offsetWidth // restart the CSS timeline
+        logo.dataset.reveal = "play"
+      }
+
+      logo.dataset.ready = ""
+      skip.addEventListener("click", finish)
+      logo.addEventListener("animationend", (event) => {
+        if (event.animationName === "page-logo-out") finish()
+      })
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") finish()
+      })
+      replay.addEventListener("click", () => {
+        if (!reduce.matches) {
+          play()
+          return skip.focus({ preventScroll: true })
+        }
+        logo.querySelector("img").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" })
+      })
+
+      if (reduce.matches || !matchMedia("(min-width: 50rem)").matches) return
+      try {
+        if (localStorage.getItem(logo.dataset.seenKey)) return
+        localStorage.setItem(logo.dataset.seenKey, "1")
+      } catch {
+        return
+      }
+      logo.dataset.reveal = "play"
+    })()
+  </script>
+)}
 <Default><slot /></Default>

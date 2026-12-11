@@ -12,6 +12,7 @@ Dated changes to the skills, installation metadata, and documentation. Verificat
 - Team up a small group of AI agents for one task: a contract with acceptance checks, the fewest roles that fit, a Mermaid diagram of the team before anyone starts, real sub-agents, and an independent reviewer who must accept the exact final version. Install it with `npx skills add ThatGuySam/skills --skill agents-assemble`. The collection bundle is now 0.19.0. [Install and use](/agents-assemble/introduction/)
 - At desktop width, the introduction page now opens with an original Agents Assemble logo: a three-part ring for the team, three nodes for the roles, and the reviewer's check mark.
 - The logo is now a cinematic, green-lit beveled-metal wordmark: a parody lockup with AGENTS over ASSEMBLE, a big A inside a three-part ring, and the reviewer's check mark breaking out of it.
+- On a first desktop visit, the logo now plays a four-second trailer-style reveal: letterbox bars, a green glow, a slam with a flash and a small shake, and a metal light sweep. Skip it with the Skip button or Escape; replay it any time with the button at the logo's corner. Later visits show the still logo, and the reveal never plays automatically when reduced motion is on.
 - Written for the DevFest talk "The Ultimate Agent Team Up." It is a draft: the instructions passed an independent two-round review against each tool's documentation, but no live run has been tested yet. [Verification](/agents-assemble/verification/)
 
 ## 2026-11-24
