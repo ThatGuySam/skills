@@ -608,7 +608,6 @@ kbd,
 }
 .logo-reveal-shot img {
   position: absolute;
-  will-change: transform;
 }
 .logo-reveal-rake {
   inset-block: 0;
@@ -637,11 +636,11 @@ kbd,
   background: #000;
   transform: scaleY(0);
 }
-.logo-reveal-bar:first-of-type {
+.logo-reveal-bar--top {
   inset-block-start: 0;
   transform-origin: top;
 }
-.logo-reveal-bar:last-of-type {
+.logo-reveal-bar--bottom {
   inset-block-end: 0;
   transform-origin: bottom;
 }

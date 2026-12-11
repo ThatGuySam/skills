@@ -48,7 +48,10 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
       }
       // The page stays put underneath: no wheel, touch or key scrolling while the overlay is up.
       const scrollKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]
-      const block = (event) => event.preventDefault()
+      const block = (event) => {
+        if (event.ctrlKey || event.touches?.length > 1) return // let pinch and browser zoom through
+        event.preventDefault()
+      }
       const fade = (points) => points.map(([ms, opacity]) => ({ offset: at(ms), opacity }))
 
       function build() {
@@ -61,7 +64,7 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         const img = `<img alt="" src="${still.src}">`
         el.innerHTML = `<div class="logo-reveal-bg"></div>${shots.map(() => `<div class="logo-reveal-shot">${img}</div>`).join("")}
           <div class="logo-reveal-rake"></div><div class="logo-reveal-dust">${"<i></i>".repeat(16)}</div>
-          <div class="logo-reveal-bar"></div><div class="logo-reveal-bar"></div>
+          <div class="logo-reveal-bar logo-reveal-bar--top"></div><div class="logo-reveal-bar logo-reveal-bar--bottom"></div>
           <p class="logo-reveal-line">In a world of too many tabs&hellip;</p>
           <p class="logo-reveal-line">&hellip;only one reviewer can sign off.</p>
           <div class="logo-reveal-rig"><div class="logo-reveal-glow"></div>
@@ -128,10 +131,12 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
           const first = i === 0
           const last = i === shots.length - 1
           run(shot, fade([[0, 0], [from, 0], [first ? from + 700 : from, 1], [last ? to - 300 : to, 1], [to, 0]]))
-          run(shot.firstChild, [
-            { offset: at(from), transform: `translateX(${pan[0]}%) scale(${zoom[0]})` },
-            { offset: at(to), transform: `translateX(${pan[1]}%) scale(${zoom[1]})` },
-          ])
+          // Runs only while the shot is on screen, so off-screen close-ups hold no compositor layer.
+          const camera = shot.firstChild.animate(
+            [{ transform: `translateX(${pan[0]}%) scale(${zoom[0]})` }, { transform: `translateX(${pan[1]}%) scale(${zoom[1]})` }],
+            { delay: from, duration: to - from },
+          )
+          anims.push(camera)
         })
         const sweeps = shots.map(({ from, to }) => [from + 100, to - 100])
         run(q(".logo-reveal-rake"), sweeps.flatMap(([a, b]) => [
@@ -183,27 +188,36 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
           { offset: at(7800), opacity: 1, backgroundPosition: "-20% 0" },
           { offset: at(7900), opacity: 0, backgroundPosition: "-20% 0" },
         ])
-        run(q(".logo-reveal-skip"), fade([[0, 1], [8400, 1], [8800, 0]]))
+        run(q(".logo-reveal-skip"), [
+          { offset: at(8400), opacity: 1, visibility: "visible" },
+          { offset: at(8800), opacity: 0, visibility: "hidden" },
+        ])
       }
 
       function play() {
         if (overlay) return
         returnFocus = document.activeElement
         anims = []
+        inerted = []
         logo.dataset.reveal = "play"
-        document.documentElement.classList.add("logo-revealing")
-        overlay = build()
-        document.body.append(overlay)
-        inerted = [...document.body.children].filter((el) => el !== overlay && !el.inert)
-        for (const el of inerted) el.inert = true
-        overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
-        animate()
-        layout()
-        addEventListener("resize", layout)
-        addEventListener("load", layout, { once: true })
-        addEventListener("wheel", block, { passive: false })
-        addEventListener("touchmove", block, { passive: false })
-        overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
+        try {
+          overlay = build()
+          document.body.append(overlay)
+          inerted = [...document.body.children].filter((el) => el !== overlay && !el.inert)
+          for (const el of inerted) el.inert = true
+          overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
+          animate()
+          layout()
+          addEventListener("resize", layout)
+          addEventListener("load", layout, { once: true })
+          addEventListener("wheel", block, { passive: false })
+          addEventListener("touchmove", block, { passive: false })
+          overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
+        } catch {
+          // Never leave the page covered, inert or without its logo.
+          if (overlay) finish("skip")
+          delete logo.dataset.reveal
+        }
       }
 
       // Skip, Escape and the natural end all land on the still page.
@@ -213,10 +227,10 @@ const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
         overlay.remove()
         overlay = null
         removeEventListener("resize", layout)
+        removeEventListener("load", layout)
         removeEventListener("wheel", block)
         removeEventListener("touchmove", block)
         clearTimeout(remeasure)
-        document.documentElement.classList.remove("logo-revealing")
         for (const el of inerted) el.inert = false
         delete logo.dataset.reveal
         if (reason === "skip") replay.focus({ preventScroll: true })
