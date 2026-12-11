@@ -516,53 +516,47 @@ kbd,
   border: 1px solid color-mix(in oklab, var(--sl-color-accent) 35%, transparent);
 }
 
-/* Optional page logo above the title (frontmatter `logo`). Hidden at phone
-   width, where the first screen is reserved for the title, the install box
-   and the example prompt. On a first desktop visit it plays a short trailer
-   reveal; the image sets the box size, so nothing around it moves. */
+/* Optional page logo above the title (frontmatter `logo`), centred in the
+   content column. A first visit plays a fullscreen reveal (`.logo-reveal`,
+   built by the PageTitle script) that ends by flying the logo into this box. */
 .page-logo {
-  display: none;
   position: relative;
-  inline-size: min(420px, 100%);
-  margin-block-end: 1rem;
-  overflow: hidden;
-  isolation: isolate;
+  inline-size: min(240px, 70%);
+  margin-inline: auto;
+  margin-block-end: 0.5rem;
 }
 @media (min-width: 50rem) {
   .page-logo {
-    display: block;
+    inline-size: min(420px, 100%);
+    margin-block-end: 1rem;
   }
 }
-.page-logo-stage,
 .page-logo img {
   display: block;
   inline-size: 100%;
   block-size: auto;
 }
-.page-logo-fx,
-.page-logo-bars,
-.page-logo-tag,
-.page-logo-skip,
-.page-logo-replay {
-  display: none;
+.page-logo[data-reveal] img {
+  visibility: hidden;
 }
-.page-logo button {
-  position: absolute;
-  z-index: 4;
+.page-logo-replay,
+.logo-reveal-skip {
   border: 1px solid rgb(134 239 172 / 0.45);
   background: rgb(4 8 9 / 0.72);
   color: #dcfce7;
-  font: 600 0.7rem/1 var(--sl-font, system-ui);
+  font: 600 0.75rem / 1 var(--sl-font, system-ui);
   letter-spacing: 0.08em;
   cursor: pointer;
 }
-.page-logo button:focus-visible {
+:is(.page-logo-replay, .logo-reveal-skip):focus-visible {
   outline: 2px solid #4ade80;
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 .page-logo-replay {
+  position: absolute;
   inset-block-start: 0.3rem;
   inset-inline-end: 0.3rem;
+  display: none;
   place-items: center;
   inline-size: 1.75rem;
   block-size: 1.75rem;
@@ -583,174 +577,132 @@ kbd,
     opacity: 0.85;
   }
 }
-.page-logo-skip {
-  inset-block-end: 0.3rem;
-  inset-inline-end: 0.4rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  text-transform: uppercase;
-}
 
-/* The trailer: one 4 s timeline, every layer keyed to the same percentages.
-   0.6 s bars and dark, 1.3 s glow peaks, 1.6 s slam + flash + shake,
-   2.2-2.9 s metal sweep, 3-4 s lights come up on the static logo. */
-.page-logo[data-reveal="play"] :is(.page-logo-fx, .page-logo-bars, .page-logo-tag, .page-logo-skip) {
+/* The fullscreen reveal. Every layer is positioned here and animated by the
+   PageTitle script on one 9.8 s timeline. */
+html.logo-revealing {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+.logo-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  color: #ebe7dd;
+}
+.logo-reveal > *,
+.logo-reveal-rig > * {
+  position: absolute;
+  margin: 0;
+}
+.logo-reveal img {
   display: block;
+  max-inline-size: none;
+  block-size: auto;
 }
-.page-logo[data-reveal="play"] {
-  --t: 4s;
-}
-.page-logo[data-reveal="play"]::before {
-  content: "";
-  position: absolute;
+.logo-reveal-bg {
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 50% 55%, #0b1a12, #020403 70%);
-  animation: page-logo-out var(--t) linear both;
+  background: radial-gradient(ellipse at 50% 55%, #0d1511, #020302 75%);
 }
-.page-logo[data-reveal="play"] .page-logo-stage {
-  animation: page-logo-shake var(--t) linear both;
-}
-.page-logo[data-reveal="play"] img {
-  animation: page-logo-slam var(--t) both;
-}
-.page-logo-fx,
-.page-logo-fx > *,
-.page-logo-bars,
-.page-logo-tag {
-  position: absolute;
+.logo-reveal-shot {
   inset: 0;
-  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
 }
-.page-logo-glow {
-  background: radial-gradient(ellipse 45% 60% at 50% 55%, rgb(74 222 128 / 0.75), rgb(22 163 74 / 0.25) 55%, transparent 75%);
-  animation: page-logo-glow var(--t) both;
+.logo-reveal-shot img {
+  position: absolute;
+  will-change: transform;
 }
-.page-logo-sweep {
-  z-index: 2;
-  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, rgb(187 247 208 / 0.6) 54%, transparent 62%) 120% 0 / 300% 100% no-repeat;
-  mask: var(--logo-src) center / 100% 100% no-repeat;
-  animation: page-logo-sweep var(--t) both;
+.logo-reveal-rake {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 50vw;
+  background: linear-gradient(100deg, transparent 15%, rgb(255 248 230 / 0.13) 50%, transparent 85%);
+  opacity: 0;
 }
-.page-logo-streak {
-  z-index: 2;
-  inset: 50% -10% auto;
-  block-size: 2px;
-  background: linear-gradient(90deg, transparent, #f0fff4 50%, transparent);
-  box-shadow: 0 0 12px 3px rgb(74 222 128 / 0.8);
-  animation: page-logo-streak var(--t) both;
+.logo-reveal-dust {
+  inset: 0;
 }
-.page-logo-flash {
-  z-index: 3;
-  background: radial-gradient(circle at 50% 50%, #fff, #bbf7d0 40%, rgb(74 222 128 / 0.4) 75%);
-  animation: page-logo-flash var(--t) both;
-}
-.page-logo-fx i {
-  inset: 50% auto auto 50%;
-  z-index: 2;
-  inline-size: 4px;
-  block-size: 4px;
+.logo-reveal-dust i,
+.logo-reveal-sparks i {
+  position: absolute;
   border-radius: 50%;
-  background: #ecfccb;
-  box-shadow: 0 0 6px 2px #4ade80;
-  animation: page-logo-spark var(--t) both;
+  opacity: 0;
 }
-.page-logo-fx i:nth-of-type(1) { --x: -190px; --y: -50px; }
-.page-logo-fx i:nth-of-type(2) { --x: 170px; --y: -60px; }
-.page-logo-fx i:nth-of-type(3) { --x: -120px; --y: 60px; }
-.page-logo-fx i:nth-of-type(4) { --x: 200px; --y: 40px; }
-.page-logo-fx i:nth-of-type(5) { --x: -40px; --y: -70px; }
-.page-logo-fx i:nth-of-type(6) { --x: 70px; --y: 70px; }
-.page-logo-fx i:nth-of-type(7) { --x: -210px; --y: 10px; }
-.page-logo-fx i:nth-of-type(8) { --x: 120px; --y: -20px; }
-.page-logo-bars::before,
-.page-logo-bars::after {
-  content: "";
-  position: absolute;
+.logo-reveal-dust i {
+  inline-size: var(--s);
+  block-size: var(--s);
+  background: rgb(236 230 214 / 0.6);
+}
+.logo-reveal-bar {
   inset-inline: 0;
-  block-size: 10%;
+  block-size: 11vh;
   background: #000;
-  animation: page-logo-bars var(--t) both;
+  transform: scaleY(0);
 }
-.page-logo-bars::before {
+.logo-reveal-bar:first-of-type {
   inset-block-start: 0;
   transform-origin: top;
 }
-.page-logo-bars::after {
+.logo-reveal-bar:last-of-type {
   inset-block-end: 0;
   transform-origin: bottom;
 }
-.page-logo-tag {
-  z-index: 3;
-  place-items: center;
-  color: #d1fae5;
-  font: 600 0.72rem/1 var(--sl-font, system-ui);
-  letter-spacing: 0.32em;
+.logo-reveal-line {
+  inset-inline: 1rem;
+  inset-block-end: 16vh;
+  text-align: center;
+  font: 600 clamp(0.8rem, 1.6vw, 1.35rem) / 1.3 var(--sl-font, system-ui);
+  letter-spacing: 0.35em;
   text-transform: uppercase;
-  text-shadow: 0 0 10px rgb(74 222 128 / 0.7);
-  animation: page-logo-tag var(--t) both;
+  text-shadow: 0 0 14px rgb(74 222 128 / 0.6);
+  opacity: 0;
 }
-.page-logo[data-reveal="play"] .page-logo-tag {
-  display: grid;
+.logo-reveal-rig {
+  inset: 0;
 }
-
-@keyframes page-logo-out {
-  0%, 74% { opacity: 1; }
-  100% { opacity: 0; }
+.logo-reveal-glow {
+  inset: 0;
+  background: radial-gradient(ellipse 45% 32% at 50% 50%, rgb(74 222 128 / 0.4), rgb(52 200 110 / 0.27) 22%, rgb(22 163 74 / 0.14) 45%, rgb(22 163 74 / 0.05) 62%, transparent 76%);
+  opacity: 0;
 }
-@keyframes page-logo-bars {
-  0% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  12%, 52% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
-  66%, 100% { transform: scaleY(0); }
+.logo-reveal-hero {
+  opacity: 0;
+  will-change: transform, opacity;
 }
-@keyframes page-logo-tag {
-  0%, 4% { opacity: 0; transform: scale(0.92); }
-  11% { opacity: 1; }
-  27% { opacity: 1; transform: scale(1.04); }
-  32%, 100% { opacity: 0; transform: scale(1.06); }
+.logo-reveal-hero img {
+  inline-size: 100%;
 }
-@keyframes page-logo-glow {
-  0%, 12% { opacity: 0; transform: scale(0.4); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-  34% { opacity: 0.9; transform: scale(0.9); }
-  41% { opacity: 1; transform: scale(1.25); }
-  62% { opacity: 0.45; transform: scale(1.1); }
-  100% { opacity: 0; transform: scale(1); }
+.logo-reveal-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 253 246 / 0.7) 50%, rgb(187 247 208 / 0.45) 54%, transparent 62%) 120% 0 / 300% 100% no-repeat;
+  mask: var(--logo-src) center / 100% 100% no-repeat;
+  opacity: 0;
 }
-@keyframes page-logo-slam {
-  0%, 31% { opacity: 0; transform: scale(2.8); filter: brightness(2) blur(4px); animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.4); }
-  40% { opacity: 1; transform: scale(1); filter: brightness(2.4) blur(0); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
-  44% { transform: scale(0.97); }
-  50% { transform: scale(1); filter: brightness(1.3); }
-  64%, 100% { opacity: 1; transform: scale(1); filter: none; }
+.logo-reveal-sparks {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
 }
-@keyframes page-logo-shake {
-  0%, 40%, 50%, 100% { transform: none; }
-  41.5% { transform: translate(-6px, 3px); }
-  43% { transform: translate(5px, -4px); }
-  44.5% { transform: translate(-4px, -2px); }
-  46% { transform: translate(3px, 2px); }
-  48% { transform: translate(-1px, 1px); }
+.logo-reveal-sparks i {
+  inline-size: 4px;
+  block-size: 4px;
+  background: #ecfccb;
+  box-shadow: 0 0 6px 2px #4ade80;
 }
-@keyframes page-logo-flash {
-  0%, 39% { opacity: 0; }
-  40.5% { opacity: 0.95; }
-  53%, 100% { opacity: 0; }
+.logo-reveal-flash {
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgb(240 255 244 / 0.85), rgb(134 239 172 / 0.3) 20vmin, transparent 38vmin);
+  opacity: 0;
 }
-@keyframes page-logo-streak {
-  0%, 39.5% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  44% { opacity: 1; transform: scaleX(1); }
-  64%, 100% { opacity: 0; transform: scaleX(1.3); }
-}
-@keyframes page-logo-spark {
-  0%, 40% { opacity: 0; transform: translate(0, 0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  41% { opacity: 1; }
-  68%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.3); }
-}
-@keyframes page-logo-sweep {
-  0%, 54% { opacity: 0; background-position: 120% 0; }
-  56% { opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
-  74% { opacity: 1; background-position: -20% 0; }
-  76%, 100% { opacity: 0; background-position: -20% 0; }
+.logo-reveal-skip {
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 1;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  text-transform: uppercase;
 }
 
 /* Accessibility: motion is a courtesy, not a requirement. */

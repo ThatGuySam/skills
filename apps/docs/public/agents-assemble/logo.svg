@@ -1,11 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 300" role="img" aria-labelledby="aa2-title">
   <title id="aa2-title">Agents Assemble logo</title>
-  <!-- Parody cinematic forged-metal lockup for Agents Assemble.
+  <!-- v3: parody cinematic carved-stone lockup for Agents Assemble (grey mineral
+       faces with grain, pits and chipped edges; green kept as glow and inlay).
        Three-segment broken ring = orchestrator, builder, reviewer.
        Breakout check mark = reviewer sign-off slashing through the hero A.
        Pure vector paths (no fonts, no rasters). Designed for both near-black (#0b0b12)
        and white pages via a thin light outer rim paired with a dark inner bevel stroke. -->
   <defs>
+    <!-- Carved stone: chipped edges (displacement), raking-light grain (diffuse
+         lighting over fractal noise) and scattered pits, clipped to the shape. -->
+    <filter id="aa3-stone" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="5" result="chipNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="chipNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="chipped"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="11" result="grain"/>
+      <feDiffuseLighting in="grain" surfaceScale="2.2" diffuseConstant="1.05" lighting-color="#ffffff" result="relief">
+        <feDistantLight azimuth="235" elevation="52"/>
+      </feDiffuseLighting>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="mottle"/>
+      <feColorMatrix in="mottle" type="matrix" values="0.5 0 0 0 0.62  0.5 0 0 0 0.62  0.5 0 0 0 0.62  0 0 0 0 1" result="mottleGrey"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="1" seed="9" result="pitNoise"/>
+      <feComponentTransfer in="pitNoise" result="pits">
+        <feFuncR type="discrete" tableValues="0.3 0.85 1 1 1 1 1 1 1 1"/>
+        <feFuncG type="discrete" tableValues="0.3 0.85 1 1 1 1 1 1 1 1"/>
+        <feFuncB type="discrete" tableValues="0.3 0.85 1 1 1 1 1 1 1 1"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+      <feComposite in="relief" in2="mottleGrey" operator="arithmetic" k1="1.15" result="surface"/>
+      <feComposite in="surface" in2="pits" operator="arithmetic" k1="1" result="pitted"/>
+      <feComposite in="chipped" in2="pitted" operator="arithmetic" k1="1.18" result="stone"/>
+      <feComposite in="stone" in2="chipped" operator="in"/>
+    </filter>
+    <filter id="aa3-chip" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="5" result="chipNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="chipNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <!-- Soft emerald aura for rim glow and inner ring backlight -->
     <filter id="aa2-glow-soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1070" height="300">
       <feGaussianBlur stdDeviation="7"/>
@@ -24,41 +52,41 @@
 
     <!-- Thin bright outer rim-light gradient (acid-green silver at top to rich emerald below) -->
     <linearGradient id="aa2-rim-light" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="282">
-      <stop offset="0%" stop-color="#ecfccb"/>
-      <stop offset="22%" stop-color="#86efac"/>
-      <stop offset="55%" stop-color="#22c55e"/>
-      <stop offset="85%" stop-color="#16a34a"/>
+      <stop offset="0%" stop-color="#f4f1ea"/>
+      <stop offset="30%" stop-color="#c9c4b8"/>
+      <stop offset="60%" stop-color="#8fa696"/>
+      <stop offset="85%" stop-color="#22c55e"/>
       <stop offset="100%" stop-color="#4ade80"/>
     </linearGradient>
 
     <!-- Hero A and ring outer forged-gunmetal bevel gradient -->
     <linearGradient id="aa2-hero-metal" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="276">
-      <stop offset="0%" stop-color="#b8ced4"/>
-      <stop offset="13%" stop-color="#6b7f88"/>
-      <stop offset="46%" stop-color="#2f3c44"/>
-      <stop offset="50%" stop-color="#11191f"/>
-      <stop offset="78%" stop-color="#233037"/>
-      <stop offset="93%" stop-color="#2c4a3c"/>
-      <stop offset="100%" stop-color="#4a7c60"/>
+      <stop offset="0%" stop-color="#ebe7dd"/>
+      <stop offset="12%" stop-color="#bdb8ad"/>
+      <stop offset="44%" stop-color="#8c887f"/>
+      <stop offset="52%" stop-color="#77736b"/>
+      <stop offset="80%" stop-color="#5b5953"/>
+      <stop offset="93%" stop-color="#4d5b51"/>
+      <stop offset="100%" stop-color="#5f7f69"/>
     </linearGradient>
 
     <!-- Inner beveled facet of the three-segment ring catching emerald backlight -->
     <linearGradient id="aa2-ring-inner" gradientUnits="userSpaceOnUse" x1="0" y1="54" x2="0" y2="250">
-      <stop offset="0%" stop-color="#8bb89f"/>
-      <stop offset="28%" stop-color="#3b5e4e"/>
-      <stop offset="52%" stop-color="#172822"/>
-      <stop offset="82%" stop-color="#284c3c"/>
-      <stop offset="100%" stop-color="#52916c"/>
+      <stop offset="0%" stop-color="#b4bdb5"/>
+      <stop offset="28%" stop-color="#7b807a"/>
+      <stop offset="52%" stop-color="#4a4e4a"/>
+      <stop offset="82%" stop-color="#4f6658"/>
+      <stop offset="100%" stop-color="#6ea482"/>
     </linearGradient>
 
     <!-- GENTS forged gunmetal bevel gradient with metallic horizon split -->
     <linearGradient id="aa2-gunmetal" gradientUnits="userSpaceOnUse" x1="0" y1="56" x2="0" y2="198">
-      <stop offset="0%" stop-color="#b2c7ce"/>
-      <stop offset="15%" stop-color="#61747d"/>
-      <stop offset="47%" stop-color="#2e3b42"/>
-      <stop offset="51%" stop-color="#131b20"/>
-      <stop offset="82%" stop-color="#222e35"/>
-      <stop offset="100%" stop-color="#39604d"/>
+      <stop offset="0%" stop-color="#e8e4da"/>
+      <stop offset="15%" stop-color="#b5b0a5"/>
+      <stop offset="46%" stop-color="#8a867d"/>
+      <stop offset="52%" stop-color="#79756d"/>
+      <stop offset="84%" stop-color="#5a5852"/>
+      <stop offset="100%" stop-color="#57725f"/>
     </linearGradient>
 
     <!-- Breakout check mark forged emerald-steel base and bright upper bevel facet -->
@@ -76,22 +104,22 @@
 
     <!-- Specular chiseled top-bevel highlight stroke -->
     <linearGradient id="aa2-bevel-hi" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="216">
-      <stop offset="0%" stop-color="#f0fdf4" stop-opacity="0.92"/>
-      <stop offset="40%" stop-color="#bbf7d0" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#4ade80" stop-opacity="0.58"/>
+      <stop offset="0%" stop-color="#fffdf6" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#e4dfd2" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#a7dcb8" stop-opacity="0.5"/>
     </linearGradient>
 
     <!-- Horizontal bar forged steel + emerald edge gradients -->
     <linearGradient id="aa2-bar-top" gradientUnits="userSpaceOnUse" x1="0" y1="208" x2="0" y2="216">
-      <stop offset="0%" stop-color="#bbf7d0"/>
-      <stop offset="35%" stop-color="#475b61"/>
-      <stop offset="65%" stop-color="#182328"/>
+      <stop offset="0%" stop-color="#ece8de"/>
+      <stop offset="35%" stop-color="#8e8a81"/>
+      <stop offset="65%" stop-color="#55534e"/>
       <stop offset="100%" stop-color="#22c55e"/>
     </linearGradient>
     <linearGradient id="aa2-bar-bot" gradientUnits="userSpaceOnUse" x1="0" y1="276" x2="0" y2="282">
       <stop offset="0%" stop-color="#86efac"/>
-      <stop offset="45%" stop-color="#35464c"/>
-      <stop offset="100%" stop-color="#152226"/>
+      <stop offset="45%" stop-color="#77736b"/>
+      <stop offset="100%" stop-color="#45433f"/>
     </linearGradient>
 
     <!-- ASSEMBLE luminous emerald-steel subtitle gradient -->
@@ -180,11 +208,11 @@
   <!-- Extrusion shadow for 3D depth and crisp grounding on light pages -->
   <use href="#aa2-ring-segments" transform="translate(2.5 4)" fill="#060c0f" opacity="0.72"/>
   <!-- Thin light emerald-silver outer rim -->
-  <use href="#aa2-ring-segments" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <use filter="url(#aa3-chip)" href="#aa2-ring-segments" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Forged gunmetal face + dark inner stroke -->
-  <use href="#aa2-ring-segments" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <use href="#aa2-ring-segments" filter="url(#aa3-stone)" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Inner chiseled ring facets (R=84..95) catching emerald portal bounce -->
-  <g fill="url(#aa2-ring-inner)" opacity="0.92">
+  <g fill="url(#aa2-ring-inner)" opacity="0.92" filter="url(#aa3-stone)">
     <path d="M68.2,182.6 A95,95 0 0 1 140.2,65.1 L142.5,75.8 A84,84 0 0 0 78.9,179.7 Z"/>
     <path d="M213.1,236.8 A95,95 0 0 1 109.7,238.6 L115.5,229.2 A84,84 0 0 0 207.0,227.6 Z"/>
     <path d="M251.3,131.8 A95,95 0 0 1 238.8,211.1 L229.6,205.0 A84,84 0 0 0 240.8,134.8 Z"/>
@@ -198,9 +226,9 @@
   <!-- ==================== 3. HERO A ==================== -->
   <use href="#aa2-hero-a" transform="translate(3 4.5)" fill="#060c0f" opacity="0.78"/>
   <!-- Thin light outer edge -->
-  <use href="#aa2-hero-a" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <use filter="url(#aa3-chip)" href="#aa2-hero-a" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Gunmetal face + dark inner stroke -->
-  <use href="#aa2-hero-a" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <use href="#aa2-hero-a" filter="url(#aa3-stone)" fill="url(#aa2-hero-metal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Chiseled bevel facets and specular highlights on Hero A -->
   <path fill="#e2f7ec" opacity="0.14" d="M189.5,22 H240 L234,79 L197,70 L53,274 H35 Z"/>
   <path fill="none" stroke="url(#aa2-bevel-hi)" stroke-width="2.6" stroke-linejoin="miter" d="M39,272 L191,24 H238"/>
@@ -222,9 +250,9 @@
     <!-- GENTS extrusion shadow -->
     <use href="#aa2-gents" transform="translate(3 4.5)" fill="#060c0f" opacity="0.76"/>
     <!-- GENTS thin light outer rim -->
-    <use href="#aa2-gents" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    <use filter="url(#aa3-chip)" href="#aa2-gents" fill="none" stroke="url(#aa2-rim-light)" stroke-width="6.8" stroke-linejoin="miter" stroke-miterlimit="3"/>
     <!-- GENTS gunmetal face + dark inner stroke -->
-    <use href="#aa2-gents" fill="url(#aa2-gunmetal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
+    <use href="#aa2-gents" filter="url(#aa3-stone)" fill="url(#aa2-gunmetal)" stroke="#091116" stroke-width="2.6" stroke-linejoin="miter" stroke-miterlimit="3"/>
 
     <!-- GENTS chiseled top-edge specular bevel highlights -->
     <g fill="none" stroke="url(#aa2-bevel-hi)" stroke-width="2.4" stroke-linejoin="miter">
@@ -247,7 +275,7 @@
     <!-- Horizontal framing bars -->
     <use href="#aa2-bars" transform="translate(2 3)" fill="#060c0f" opacity="0.72"/>
     <use href="#aa2-bars" fill="none" stroke="url(#aa2-rim-light)" stroke-width="4.4" stroke-linejoin="miter"/>
-    <rect x="282" y="208" width="712" height="8" fill="url(#aa2-bar-top)" stroke="#091116" stroke-width="1.8"/>
+    <rect filter="url(#aa3-stone)" x="282" y="208" width="712" height="8" fill="url(#aa2-bar-top)" stroke="#091116" stroke-width="1.8"/>
     <rect x="282" y="276" width="712" height="6" fill="url(#aa2-bar-bot)" stroke="#091116" stroke-width="1.6"/>
     <path fill="none" stroke="#ecfccb" stroke-width="1.4" opacity="0.82" d="M285,210 H991 M285,277.8 H991"/>
 

@@ -2,24 +2,16 @@
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 
 // A page can show a logo above its title with `logo: { src, alt, width, height }` in frontmatter.
-// On the first desktop visit the logo plays a short trailer-style reveal (styles in custom.css).
+// On the first visit the logo plays a fullscreen trailer-style reveal and then flies into
+// its place above the title (overlay styles live in custom.css under `.logo-reveal`).
 const { id, entry } = Astro.locals.starlightRoute;
 const { logo } = entry.data;
-const seenKey = `${id.split('/')[0]}-reveal-seen`;
+const seenKey = `${id.split('/')[0]}-reveal-v2-seen`;
 ---
 
 {logo && (
-  <div class="page-logo" data-seen-key={seenKey} style={`--logo-src: url(${logo.src})`}>
-    <div class="page-logo-stage">
-      <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />
-      <span class="page-logo-fx" aria-hidden="true">
-        <span class="page-logo-glow"></span><span class="page-logo-sweep"></span><span class="page-logo-streak"></span><span class="page-logo-flash"></span>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </span>
-    </div>
-    <span class="page-logo-bars" aria-hidden="true"></span>
-    <span class="page-logo-tag" aria-hidden="true">In a world of too many tabs&hellip;</span>
-    <button class="page-logo-skip" type="button" aria-label="Skip logo animation">Skip &rsaquo;</button>
+  <div class="page-logo" data-seen-key={seenKey}>
+    <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} decoding="async" />
     <button class="page-logo-replay" type="button" aria-label="Replay logo animation">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 3v6h6" /></svg>
     </button>
@@ -27,50 +19,220 @@ const seenKey = `${id.split('/')[0]}-reveal-seen`;
 )}
 {logo && (
   <script is:inline>
-    // Runs right after the logo markup, before first paint, so a returning
-    // visitor never sees a frame of the animation.
+    // Runs right after the logo markup, so a returning visitor never sees a frame
+    // of the reveal and a first-time visitor sees the overlay before the page.
     (() => {
       const logo = document.currentScript.previousElementSibling
-      const skip = logo.querySelector(".page-logo-skip")
+      const still = logo.querySelector("img")
       const replay = logo.querySelector(".page-logo-replay")
       const reduce = matchMedia("(prefers-reduced-motion: reduce)")
+      const ratio = still.getAttribute("height") / still.getAttribute("width")
+      const T = 9800 // ms; every layer is keyed to this one timeline
+      const at = (ms) => ms / T
+      // Close-ups as fractions of the logo: centre x, centre y, visible width, visible height.
+      const shots = [
+        { focus: [0.155, 0.5, 0.31, 0.87], from: 300, to: 2300, zoom: [1, 1.16], pan: [0, -1.5] },
+        { focus: [0.82, 0.41, 0.32, 0.67], from: 2300, to: 3900, zoom: [1.1, 1.02], pan: [2, -3] },
+        { focus: [0.43, 0.82, 0.34, 0.37], from: 3900, to: 5700, zoom: [1.04, 1.08], pan: [0, -34] },
+      ]
+      let overlay, clock, move, anims, inerted, returnFocus, remeasure
 
-      const finish = () => {
-        if (logo.dataset.reveal !== "play") return
-        const refocus = document.activeElement === skip
-        delete logo.dataset.reveal
-        if (refocus) replay.focus()
+      // Holds each layer's first and last keyframe across the whole timeline.
+      const hold = ({ offset, easing, ...props }, at) => ({ ...props, offset: at })
+      const run = (el, frames, timing) => {
+        if (frames[0].offset > 0) frames = [hold(frames[0], 0), ...frames]
+        if (frames.at(-1).offset < 1) frames = [...frames, hold(frames.at(-1), 1)]
+        const animation = el.animate(frames, { duration: T, fill: "both", ...timing })
+        anims.push(animation)
+        return animation
       }
-      const play = () => {
-        delete logo.dataset.reveal
-        void logo.offsetWidth // restart the CSS timeline
+      const fade = (points) => points.map(([ms, opacity]) => ({ offset: at(ms), opacity }))
+
+      function build() {
+        const el = document.createElement("div")
+        el.className = "logo-reveal"
+        el.setAttribute("role", "dialog")
+        el.setAttribute("aria-modal", "true")
+        el.setAttribute("aria-label", "Agents Assemble intro")
+        el.style.setProperty("--logo-src", `url("${still.currentSrc || still.src}")`)
+        const img = `<img alt="" src="${still.src}">`
+        el.innerHTML = `<div class="logo-reveal-bg"></div>${shots.map(() => `<div class="logo-reveal-shot">${img}</div>`).join("")}
+          <div class="logo-reveal-rake"></div><div class="logo-reveal-dust">${"<i></i>".repeat(16)}</div>
+          <div class="logo-reveal-bar"></div><div class="logo-reveal-bar"></div>
+          <p class="logo-reveal-line">In a world of too many tabs&hellip;</p>
+          <p class="logo-reveal-line">&hellip;only one reviewer can sign off.</p>
+          <div class="logo-reveal-rig"><div class="logo-reveal-glow"></div>
+            <div class="logo-reveal-hero">${img}<span class="logo-reveal-sweep"></span></div>
+            <div class="logo-reveal-sparks">${"<i></i>".repeat(10)}</div></div>
+          <div class="logo-reveal-flash"></div>
+          <button class="logo-reveal-skip" type="button">Skip intro &rsaquo;</button>`
+        return el
+      }
+
+      // Sizes everything in px for the current viewport; reruns on resize so the
+      // final move always lands on the still logo's real position.
+      function layout() {
+        if (!overlay) return
+        const w = innerWidth
+        const h = innerHeight
+        overlay.querySelectorAll(".logo-reveal-shot img").forEach((img, i) => {
+          const [x, y, vw, vh] = shots[i].focus
+          const width = Math.max(w / vw, (h * 0.55) / (vh * ratio))
+          Object.assign(img.style, {
+            width: `${width}px`,
+            left: `${w / 2 - x * width}px`,
+            top: `${h / 2 - y * width * ratio}px`,
+            transformOrigin: `${x * 100}% ${y * 100}%`,
+          })
+        })
+        const hero = overlay.querySelector(".logo-reveal-hero")
+        const width = Math.min(w * 0.86, 1000)
+        Object.assign(hero.style, { width: `${width}px`, left: `${(w - width) / 2}px`, top: `${(h - width * ratio) / 2}px` })
+        const rest = still.getBoundingClientRect()
+        const landed = rest.width > 0 && rest.bottom > 0 && rest.top < h
+        const end = landed
+          ? { transform: `translate(${rest.left + rest.width / 2 - w / 2}px, ${rest.top + rest.height / 2 - h / 2}px) scale(${rest.width / width})` }
+          : { opacity: 0 }
+        move?.cancel()
+        move = hero.animate([landed ? { transform: "none" } : { opacity: 1 }, end], {
+          delay: 8200,
+          duration: 1200,
+          fill: "forwards",
+          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+        })
+        move.currentTime = clock.currentTime
+        anims.push(move)
+      }
+
+      function animate() {
+        const q = (selector) => overlay.querySelector(selector)
+        clock = run(q(".logo-reveal-bg"), fade([[0, 1], [8600, 1], [T, 0]]))
+        clock.finished.then(() => finish("end"), () => {})
+        // Measure the landing spot again just before the move, after the page has settled.
+        clock.ready.then(() => {
+          remeasure = setTimeout(layout, 8000 - clock.currentTime)
+        }, () => {})
+        overlay.querySelectorAll(".logo-reveal-bar").forEach((bar) => {
+          run(bar, [
+            { offset: 0, transform: "scaleY(0)", easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+            { offset: at(500), transform: "scaleY(1)" },
+            { offset: at(6100), transform: "scaleY(1)", easing: "cubic-bezier(0.7, 0, 0.84, 0)" },
+            { offset: at(6600), transform: "scaleY(0)" },
+          ])
+        })
+        overlay.querySelectorAll(".logo-reveal-shot").forEach((shot, i) => {
+          const { from, to, zoom, pan } = shots[i]
+          const first = i === 0
+          const last = i === shots.length - 1
+          run(shot, fade([[0, 0], [from, 0], [first ? from + 700 : from, 1], [last ? to - 300 : to, 1], [to, 0]]))
+          run(shot.firstChild, [
+            { offset: at(from), transform: `translateX(${pan[0]}%) scale(${zoom[0]})` },
+            { offset: at(to), transform: `translateX(${pan[1]}%) scale(${zoom[1]})` },
+          ])
+        })
+        const sweeps = shots.map(({ from, to }) => [from + 100, to - 100])
+        run(q(".logo-reveal-rake"), sweeps.flatMap(([a, b]) => [
+          { offset: at(a), opacity: 0, transform: "translateX(-50vw)" },
+          { offset: at(a + 200), opacity: 1 },
+          { offset: at(b - 200), opacity: 1 },
+          { offset: at(b), opacity: 0, transform: "translateX(100vw)" },
+        ]))
+        overlay.querySelectorAll(".logo-reveal-dust i").forEach((dot) => {
+          dot.style.cssText = `left:${Math.random() * 100}%;top:${20 + Math.random() * 75}%;--s:${1 + Math.random() * 3}px`
+          run(dot, [
+            { offset: 0, opacity: 0, transform: "none" },
+            { offset: at(800), opacity: 0.6 },
+            { offset: at(5200), opacity: 0.6 },
+            { offset: at(5700), opacity: 0, transform: `translate(${(Math.random() - 0.5) * 12}vw, ${-4 - Math.random() * 10}vh)` },
+          ])
+        })
+        const lines = overlay.querySelectorAll(".logo-reveal-line")
+        run(lines[0], fade([[0, 0], [700, 0], [1100, 1], [1900, 1], [2250, 0]]))
+        run(lines[1], fade([[0, 0], [4200, 0], [4600, 1], [5200, 1], [5550, 0]]))
+        run(q(".logo-reveal-glow"), [
+          { offset: at(5600), opacity: 0, transform: "scale(0.6)" },
+          { offset: at(6600), opacity: 1, transform: "scale(1.1)" },
+          { offset: at(7400), opacity: 0.55, transform: "scale(1)" },
+          { offset: at(8200), opacity: 0.55 },
+          { offset: at(9200), opacity: 0, transform: "scale(1)" },
+        ])
+        run(q(".logo-reveal-hero"), [
+          { offset: at(6200), opacity: 0, transform: "scale(3.2)", easing: "cubic-bezier(0.7, 0, 0.9, 0.4)" },
+          { offset: at(6550), opacity: 1, transform: "scale(1)", easing: "cubic-bezier(0.3, 0, 0.3, 1)" },
+          { offset: at(6680), transform: "scale(0.975)" },
+          { offset: at(6900), opacity: 1, transform: "scale(1)" },
+        ])
+        const shake = [[6550, 0, 0], [6600, -8, 4], [6650, 7, -5], [6700, -5, -2], [6760, 4, 3], [6830, -2, 1], [6900, 0, 0]]
+        run(q(".logo-reveal-rig"), shake.map(([ms, x, y]) => ({ offset: at(ms), transform: `translate(${x}px, ${y}px)` })))
+        run(q(".logo-reveal-flash"), fade([[0, 0], [6520, 0], [6580, 0.55], [7000, 0]]))
+        overlay.querySelectorAll(".logo-reveal-sparks i").forEach((spark, i) => {
+          const angle = (i / 10) * Math.PI * 2 + Math.random() * 0.5
+          const reach = 20 + Math.random() * 25
+          run(spark, [
+            { offset: at(6540), opacity: 0, transform: "none", easing: "cubic-bezier(0.16, 1, 0.3, 1)" },
+            { offset: at(6560), opacity: 1 },
+            { offset: at(7700), opacity: 0, transform: `translate(${Math.cos(angle) * reach * 1.6}vmin, ${Math.sin(angle) * reach}vmin) scale(0.3)` },
+          ])
+        })
+        run(q(".logo-reveal-sweep"), [
+          { offset: at(7000), opacity: 0, backgroundPosition: "120% 0" },
+          { offset: at(7100), opacity: 1 },
+          { offset: at(7800), opacity: 1, backgroundPosition: "-20% 0" },
+          { offset: at(7900), opacity: 0, backgroundPosition: "-20% 0" },
+        ])
+        run(q(".logo-reveal-skip"), fade([[0, 1], [8400, 1], [8800, 0]]))
+      }
+
+      function play() {
+        if (overlay) return
+        returnFocus = document.activeElement
+        anims = []
         logo.dataset.reveal = "play"
+        document.documentElement.classList.add("logo-revealing")
+        overlay = build()
+        document.body.append(overlay)
+        inerted = [...document.body.children].filter((el) => el !== overlay && !el.inert)
+        for (const el of inerted) el.inert = true
+        overlay.querySelector(".logo-reveal-skip").addEventListener("click", () => finish("skip"))
+        animate()
+        layout()
+        addEventListener("resize", layout)
+        addEventListener("load", layout, { once: true })
+        overlay.querySelector(".logo-reveal-skip").focus({ preventScroll: true })
+      }
+
+      // Skip, Escape and the natural end all land on the still page.
+      function finish(reason) {
+        if (!overlay) return
+        for (const animation of anims) animation.cancel()
+        overlay.remove()
+        overlay = null
+        removeEventListener("resize", layout)
+        clearTimeout(remeasure)
+        document.documentElement.classList.remove("logo-revealing")
+        for (const el of inerted) el.inert = false
+        delete logo.dataset.reveal
+        if (reason === "skip") replay.focus({ preventScroll: true })
+        else if (returnFocus?.isConnected && returnFocus !== document.body) returnFocus.focus({ preventScroll: true })
       }
 
       logo.dataset.ready = ""
-      skip.addEventListener("click", finish)
-      logo.addEventListener("animationend", (event) => {
-        if (event.animationName === "page-logo-out") finish()
-      })
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") finish()
+        if (event.key === "Escape") finish("skip")
       })
       replay.addEventListener("click", () => {
-        if (!reduce.matches) {
-          play()
-          return skip.focus({ preventScroll: true })
-        }
-        logo.querySelector("img").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" })
+        if (!reduce.matches) return play()
+        still.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" })
       })
 
-      if (reduce.matches || !matchMedia("(min-width: 50rem)").matches) return
+      if (reduce.matches) return
       try {
         if (localStorage.getItem(logo.dataset.seenKey)) return
         localStorage.setItem(logo.dataset.seenKey, "1")
       } catch {
         return
       }
-      logo.dataset.reveal = "play"
+      play()
     })()
   </script>
 )}
