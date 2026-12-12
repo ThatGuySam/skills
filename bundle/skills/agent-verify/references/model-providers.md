@@ -1,12 +1,12 @@
 # Model providers and executors
 
-Use the provider and model policy authorized for this run. These presets select roles; they do not establish relative performance or guarantee that one provider's model can verify another's behavior. Model facts below were checked October 29, 2026; re-resolve aliases and access when starting later runs.
+Use the provider and model policy authorized for this run. These presets select roles; they do not establish relative performance or guarantee that one provider's model can verify another's behavior. The Astra preset was updated December 12, 2026. Other presets date to October 29, 2026. Check model IDs and access before each run.
 
 ## Presets
 
 | Provider | Initial worker and fresh QA | Reasoning escalation | Optional further escalation |
 | --- | --- | --- | --- |
-| OpenAI | `gpt-6.1-terra`, supported reasoning effort | `gpt-6-astra`, if authorized | User-selected available model or qualified human |
+| OpenAI | `gpt-6.1-terra`, supported reasoning effort | [`gpt-6.3-astra`](https://developers.openai.com/api/docs/guides/latest-model), if authorized | User-selected available model or qualified human |
 | Google | Gemini 3.8 Flash, `gemini-3.8-flash` | Gemini 4 Argon, `gemini-4-argon`, if authorized | Gemini 4 Carbon only through a verified, available endpoint and within the model ceiling |
 
 Flash then Argon is a practical initial Google configuration to validate on the workload, not a measured ordering for every rubric. An approved worker model may also perform fresh QA after passing its task-specific anchor checks. Use a capable approved reviewer directly when the task requires it; do not spend on every intermediate rung. Confidence, critical failures, repairs and sampled audits follow the same progressive policy across providers.
