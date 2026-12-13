@@ -1,6 +1,6 @@
 ---
 name: zach-prompting
-description: Review, rewrite, debug, or migrate prompts and agent instructions, including skills, tool descriptions, AGENTS.md, and CLAUDE.md. Preserve intent, evidence, permissions, and validation while removing conflicting rules.
+description: Review, rewrite, debug, or migrate prompts and agent instructions, including skills, tool descriptions, AGENTS.md, and CLAUDE.md. Use for prompt doctor audits of over-prompting, under-prompting, and conflicting rules.
 ---
 
 # Zach Prompting
@@ -24,7 +24,7 @@ Infer the mode from the request. Ask only when choosing incorrectly would cause 
 
 1. **Recover intent.** Read the whole target plus governing instructions and any referenced files that affect its behavior. Identify the audience, runtime, model, request type, and the larger purpose the artifact serves.
 2. **Map what must survive.** Record the user-visible outcome, success criteria, true invariants, evidence rules, authorization boundary, relevant tools, required output, validation, and stop conditions. Preserve explicit user values.
-3. **Find behavioral friction.** Locate contradictions, repeated rules, outdated instructions, behavior-neutral examples, irrelevant tools, vague tone labels, unneeded absolutes, keyword shortcuts, hidden approval rules, approval rules broader than the actions they are meant to cover, cautions whose reason no longer holds, unsupported claims, and missing completion criteria. Check what the agent carries as well as the target: memory, notes, and messages between agents collect cautions too. Flag compensations written for older models: "think harder" lines, blanket thoroughness or tool-use pushes, and bans on formatting or progress narration.
+3. **Check both directions.** For over-prompting, ask which current failure each forced step, repeat check, or delegation prevents. For under-prompting, ask where two reasonable agents could disagree about inputs, authority, or what counts as done. Check inherited rules, tool descriptions, and memory before adding text. For a prompt doctor review, use the [audit guide](references/prompt-doctor.md) based on [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/).
 4. **Make a narrow revision.** Lead with the outcome. Keep one rule per behavior and give the reason behind a non-obvious constraint. Use absolutes only for invariants; use decision rules for judgment. State safe autonomy and approval boundaries once. Name the exact actions an approval rule or prohibition covers, and write its exception or approval path into the same rule. Add detail only where it changes behavior. When a general rule has failed to stop an observed behavior, name that behavior's specific forms.
 5. **Check the result.** Compare the revision against the preserved contract. Run available representative evals or validation. For consequential or complex changes, prefer a fresh-context verifier over self-critique.
 

@@ -12,6 +12,12 @@ Zach Prompting works in four steps:
 
 This is an editing workflow, not a promise that every shorter prompt is better. A compact prompt still needs enough context to make the right decision.
 
+## Prompt doctor
+
+Ask Zach to review a skill or repository for over-prompting and under-prompting. A review leaves the targets unchanged. It identifies the rule or gap, explains what could go wrong, and suggests a small change and a test. For example, a mandatory second lookup may duplicate a receipt, while a missing rule for a lost receipt can lead to a duplicate transaction.
+
+The review draws on Lance Martin’s [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) and Anthropic’s [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). It checks whether tools, time limits, or other runtime settings explain the problem before recommending more instructions.
+
 ## What it improves
 
 - user and developer prompts;

@@ -5,6 +5,10 @@ description: Public changes to the skills, distribution metadata, and documentat
 
 Dated changes to the skills, installation metadata, and documentation. Verification limits accompany the relevant entries.
 
+## 2026-12-13
+
+- [Zach Prompting](/zach-prompting/reference/) now checks for both excessive instructions and missing decisions. Its prompt doctor review separates wording problems from limits in the agent runtime. The new checks await comparative evaluation.
+
 ## 2026-12-12
 
 - Agent Verify now recommends GPT-6.3 Astra for authorized OpenAI reasoning escalation. Terra remains the initial worker and independent reviewer.
