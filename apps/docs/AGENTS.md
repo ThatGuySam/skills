@@ -25,9 +25,20 @@ Before writing, editing, reviewing, or planning any docs page, read [How we writ
 From `apps/docs`:
 
 ```bash
-bun run build
-bash "$HOME/.codex/skills/docs-spec/scripts/check.sh" "$(pwd)"
+bun run build && (
+  for c in "${DOCS_SPEC_CHECK:-}" \
+    ../../.agents/skills/docs-spec/scripts/check.sh \
+    "$HOME/.claude/skills/docs-spec/scripts/check.sh" \
+    "$HOME/.codex/skills/docs-spec/scripts/check.sh" \
+    "$HOME/.agents/skills/docs-spec/scripts/check.sh"; do
+    [ -n "$c" ] && [ -f "$c" ] && exec bash "$c" "$(pwd)"
+  done
+  echo "docs-spec gate unavailable: no checker found; do not publish" >&2
+  exit 1
+)
 ```
+
+The command uses the first docs-spec checker it finds (`DOCS_SPEC_CHECK`, the project copy, then installed copies); see `README.md`. A missing checker exits non-zero and is never a pass.
 
 After a deployment, verify both availability and the changed content rather than relying on headers alone:
 

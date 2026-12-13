@@ -52,22 +52,33 @@ The development server runs at `http://localhost:4321`.
 
 ## Build and verify
 
-The docs-spec gate is an external prerequisite. Its documented locations are
-`~/.claude/skills/docs-spec` and `~/.codex/skills/docs-spec`; use the existing
-installation if it contains `scripts/check.sh`. Obtain the complete checker
-through an authorized installation source, read its setup instructions, and
-install it at the documented location. The Codex location may link to the Claude installation.
-The checker needs Bash, Perl, and standard shell utilities, and reads the built
-site rather than building it. If the original checker cannot be obtained,
-report this gate as unavailable. A build or link scan does not replace it.
+The docs-spec gate is an external prerequisite; this repository does not ship
+the checker. The command below uses the first `docs-spec/scripts/check.sh` it
+finds: the path in `DOCS_SPEC_CHECK` when set, then the project’s `.agents/skills`,
+then an installed copy under `~/.claude/skills`, `~/.codex/skills`, or
+`~/.agents/skills`.
+To install it, obtain the complete checker through an authorized installation
+source and read its setup instructions. The checker needs Bash, Perl, and
+standard shell utilities, and reads the built site rather than building it.
+When no checker is found the command exits non-zero: report this gate as
+unavailable and do not publish. A build or link scan does not replace it.
 
 ```bash
 node ../../scripts/skill-catalog.mjs --check
 node --test ../../scripts/skill-catalog.test.mjs
 node --test ../../scripts/demo.test.mjs
 bun run test
-bun run build
-bash "$HOME/.codex/skills/docs-spec/scripts/check.sh" "$(pwd)"
+bun run build && (
+  for c in "${DOCS_SPEC_CHECK:-}" \
+    ../../.agents/skills/docs-spec/scripts/check.sh \
+    "$HOME/.claude/skills/docs-spec/scripts/check.sh" \
+    "$HOME/.codex/skills/docs-spec/scripts/check.sh" \
+    "$HOME/.agents/skills/docs-spec/scripts/check.sh"; do
+    [ -n "$c" ] && [ -f "$c" ] && exec bash "$c" "$(pwd)"
+  done
+  echo "docs-spec gate unavailable: no checker found; do not publish" >&2
+  exit 1
+)
 ```
 
 A successful build emits:

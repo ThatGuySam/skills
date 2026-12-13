@@ -27,12 +27,12 @@ Words used here:
 Before starting anyone, state:
 
 - **Goal:** the outcome that will be true when this is done, and the smallest change that gets there.
-- **Checks:** 3 to 6 acceptance checks a reviewer can mark PASS or FAIL by looking at the artifact alone.
+- **Checks:** the acceptance checks needed to cover the goal, each with a clear pass condition. Keep every requirement the user stated, however many there are, and do not add filler checks to reach a count. A check passes on evidence tied to the exact candidate: something read in the artifact, or a reproducible observation such as a command, test run, or reproduction with its output. A claim about runtime behavior needs a run, or it is reported as unverified.
 - **Inputs:** the original material (the user's words, files, links), not a summary of it.
 - **Allowed effects:** which files or places each role may write, and actions nobody may take without the user (publish, deploy, delete, spend, send).
 - **Stop rule:** when to finish, and when to stop and bring the user one decision.
 
-If a check cannot be written yet, the task is not ready to delegate. Ask one question or narrow the goal.
+If a check cannot be written yet, the task is not ready to delegate. Ask one question about that criterion. Do not drop it or narrow the goal without the user's agreement.
 
 ## 2. Check capacity, then pick roles
 
@@ -50,7 +50,7 @@ Show the plan as a Mermaid flowchart (Mermaid is a plain-text diagram format tha
 flowchart LR
     U["User: goal and checks"] --> C["Coordinator"]
     C -->|contract| B["Builder: writes artifact v1"]
-    B -->|exact artifact| R["Reviewer: PASS/FAIL per check"]
+    B -->|exact artifact| R["Reviewer: PASS, FAIL, or UNVERIFIED per check"]
     R -->|ACCEPT or REVISE| C
 ```
 
@@ -82,7 +82,7 @@ reviewer needs the artifact.
 
 1. Freeze the candidate and give it an ID (a version label, a commit hash, or a file checksum, which is a short fingerprint that changes when the file changes).
 2. Send the reviewer the contract, the checks, and the exact candidate, not the builder's summary of it.
-3. The reviewer returns PASS or FAIL for every check, each with a short quote or observation from the artifact as evidence, then `ACCEPT <id>` or `REVISE <id>` with specific fixes. Missing evidence counts as FAIL.
+3. The reviewer returns PASS, FAIL, or UNVERIFIED for every check, each with evidence from that exact candidate (a short quote from the artifact, or the command or run and what it showed), then `ACCEPT <id>` or `REVISE <id>` with specific fixes. A demonstrated defect is FAIL. Missing evidence is UNVERIFIED. Either keeps the gate open.
 4. On REVISE, send the findings to the builder. The new version gets a new ID, and earlier approvals no longer apply, because they judged different text. Review the new ID again.
 5. The gate passes only when the reviewer accepts the final ID. Your own opinion, a missing review, or an approval of an older version does not count.
 
@@ -97,7 +97,7 @@ Lead with the outcome, then give the receipts:
 ```text
 Result: <artifact path or link>, version <id>
 Gate: ACCEPT <id> by <reviewer role> (or: open, with findings)
-Checks: 1 PASS "<evidence>" ... 6 FAIL "<evidence>"
+Checks: 1 PASS "<evidence>" ... N FAIL or UNVERIFIED "<evidence or reason>"
 Team: role -> model/tool -> named by user? -> ran / failed / skipped
 Effects: local only / pushed / published (state each separately)
 Open: unresolved findings, skipped checks, decisions for the user

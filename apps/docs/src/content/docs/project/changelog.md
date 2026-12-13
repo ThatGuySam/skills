@@ -8,6 +8,9 @@ Dated changes to the skills, installation metadata, and documentation. Verificat
 ## 2026-12-13
 
 - [Zach Prompting](/zach-prompting/reference/) now checks for both excessive instructions and missing decisions. Its prompt doctor review separates wording problems from limits in the agent runtime. The new checks await comparative evaluation.
+- [Sam's Skill Creator](/sams-skill-creator/reference/) now pins Zach Prompting at `bfea4bf`, so restoring Creator's locked dependencies brings in the prompt doctor guide. This is a targeted refresh of that one dependency; the other pins are unchanged. Both entry points still need a comparison on the same examples.
+- [Agents Assemble](/agents-assemble/reference/) no longer requires 3 to 6 checks. The contract keeps every requirement the user stated and adds no filler. A check can pass on a reproducible observation of the exact candidate, such as a test run with its output, not only on reading the artifact. A runtime claim needs a run or is reported as unverified, and a criterion that cannot be written yet becomes a question instead of being dropped. Independent acceptance of the exact final version and re-review after changes are unchanged.
+- The docs-site guides now find the docs-spec checker from an explicit path, a project copy, or an installed copy, and stop with a non-zero exit when none exists. A missing checker no longer looks like a skipped step and is never a pass.
 
 ## 2026-12-12
 

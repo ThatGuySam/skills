@@ -50,9 +50,9 @@
       "spec": "thatguysam/skills",
       "resolved": "https://github.com/thatguysam/skills.git",
       "ref": null,
-      "commit": "96ec13a822a915ad54d47a4052e4acbb7243e42d",
+      "commit": "bfea4bf227ecdd8fd45019a89b016f1d97b762c2",
       "path": "skills/zach-prompting",
-      "integrity": "sha256-TjX/AvOpnMlSM5IT4fXbYbuWyK/oyM112VSsHTi2aAA="
+      "integrity": "sha256-FSDMm8IATXrFzPqg67kAjamPn1HMVSICl358+lgFNqs="
     }
   }
 }

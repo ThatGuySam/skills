@@ -20,4 +20,4 @@ A fresh, read-only reviewer checked the instructions and install guide against s
 
 ## Limits
 
-This was a review of the written instructions, not a behavioral test. Live runs in Antigravity, Codex, and Claude Code, automatic skill selection, and the `npx skills` install for each tool remain untested. The suggested first test is the demo task from the introduction, run once in each tool: it passes if a diagram appears before agents start, a separate read-only reviewer returns PASS or FAIL per check, and a changed version gets a new ID and a fresh review.
+This was a review of the written instructions, not a behavioral test. Live runs in Antigravity, Codex, and Claude Code, automatic skill selection, and the `npx skills` install for each tool remain untested. The suggested first test is the demo task from the introduction, run once in each tool: it passes if a diagram appears before agents start, a separate read-only reviewer returns PASS, FAIL, or UNVERIFIED per check, and a changed version gets a new ID and a fresh review.

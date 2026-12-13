@@ -7,11 +7,11 @@ Agents Assemble turns one task into a small, checked team of AI agents. A sub-ag
 
 ## Behavior
 
-1. **Write the contract.** State the goal, 3 to 6 acceptance checks a reviewer can mark PASS or FAIL from the artifact alone, the original inputs, the allowed effects for each role, and a stop rule. If a check cannot be written yet, ask one question or narrow the goal.
+1. **Write the contract.** State the goal, the acceptance checks needed to cover it, the original inputs, the allowed effects for each role, and a stop rule. Every requirement the user stated stays a check, and no filler checks are added to reach a count. Each check passes on evidence tied to the exact candidate: something read in the artifact, or a reproducible observation such as a test run with its output. A runtime claim needs a run or is reported as unverified. If a check cannot be written yet, ask one question about it rather than dropping it or narrowing the goal.
 2. **Check capacity, then pick roles.** Read current usage where the tool shows it; unknown usage is not spare capacity. Use any model or role the user named, otherwise pick by fit and by the tools each seat has. The default team is one builder and one reviewer. One writer per artifact; reviewers are read-only.
 3. **Draw the team first.** Show a Mermaid flowchart (a plain-text diagram format that renders as boxes and arrows) of the user, the coordinator, each agent, and each handoff before any agent starts. The diagram is a plan, not proof that anything ran.
 4. **Brief each agent.** Start real sub-agents with the tool's own feature: `invoke_subagent` in Antigravity, the Agent tool in Claude Code, or a direct request for a sub-agent in Codex. Each brief stands alone. Without a sub-agent feature the skill stops, because roles written in one conversation are role-play, not an independent review.
-5. **Run the review gate.** Freeze the candidate with an ID (a version label, commit hash, or checksum). The reviewer gets the contract, the checks, and the exact candidate, and returns PASS or FAIL per check with evidence, then `ACCEPT <id>` or `REVISE <id>`. A new version gets a new ID and a fresh review. The gate passes only when the reviewer accepts the final ID.
+5. **Run the review gate.** Freeze the candidate with an ID (a version label, commit hash, or checksum). The reviewer gets the contract, the checks, and the exact candidate, and returns PASS, FAIL, or UNVERIFIED per check with evidence from that candidate, then `ACCEPT <id>` or `REVISE <id>`. A new version gets a new ID and a fresh review. The gate passes only when the reviewer accepts the final ID.
 6. **Report what ran.** Lead with the outcome, give the receipts, and redraw the diagram with each box marked done, failed, or skipped.
 
 ## Inputs & outputs
@@ -28,6 +28,7 @@ You get the contract, the team diagram before work starts, each agent's brief, t
 | No sub-agent feature in the tool | Says so and stops rather than role-playing a reviewer. |
 | Usage or limits are unknown | Runs required roles and skips optional extra seats. |
 | The reviewer asks for changes | Sends the findings to the builder, gives the new version a new ID, and reviews it again. Earlier approvals no longer apply. |
+| A check needs a run the reviewer cannot do | Marks the check unverified and keeps the gate open. |
 | A finding falls outside the checks | Treats a preference as a note. A real correctness, safety, or intent problem keeps the gate open. |
 | A prerequisite is blocked, checks conflict, or the same finding returns with no new evidence | Stops and brings the user one precise decision. Time running out does not close the gate. |
 
@@ -38,7 +39,7 @@ The final report uses this layout:
 ```text
 Result: <artifact path or link>, version <id>
 Gate: ACCEPT <id> by <reviewer role> (or: open, with findings)
-Checks: 1 PASS "<evidence>" ... 6 FAIL "<evidence>"
+Checks: 1 PASS "<evidence>" ... N FAIL or UNVERIFIED "<evidence or reason>"
 Team: role -> model/tool -> named by user? -> ran / failed / skipped
 Effects: local only / pushed / published (state each separately)
 Open: unresolved findings, skipped checks, decisions for the user
